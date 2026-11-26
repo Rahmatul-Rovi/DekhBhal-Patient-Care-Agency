@@ -24,3 +24,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== Dekhbhal custom ===== */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  font-family: var(--font-bangla), var(--font-inter), system-ui, sans-serif !important;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
