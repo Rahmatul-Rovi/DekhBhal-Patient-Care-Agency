@@ -29,6 +29,7 @@ export default function Footer() {
           <ul className="space-y-2.5 text-sm text-gray-600">
             <li><a href="/#how" className="hover:text-emerald-600">কীভাবে কাজ করে</a></li>
             <li><a href="/#why" className="hover:text-emerald-600">কেন দেখভাল</a></li>
+            <li><a href="/#team" className="hover:text-emerald-600">আমাদের টিম</a></li>
             <li><a href="/#faq" className="hover:text-emerald-600">প্রশ্নোত্তর</a></li>
             <li><a href="/login" className="hover:text-emerald-600">লগইন</a></li>
             <li><a href="/register" className="hover:text-emerald-600">রেজিস্ট্রেশন</a></li>
@@ -39,7 +40,7 @@ export default function Footer() {
           <h4 className="mb-4 font-bold text-gray-800">যোগাযোগ</h4>
           <ul className="space-y-3 text-sm text-gray-600">
             <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 text-emerald-600" /> 01XXXXXXXXX
+              <Phone className="h-4 w-4 text-emerald-600" /> 01897601257
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="h-4 w-4 text-emerald-600" /> info@dekhbhal.com

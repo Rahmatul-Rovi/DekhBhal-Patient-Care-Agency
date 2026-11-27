@@ -10,6 +10,7 @@ const links = [
   { href: "/#how", label: "কীভাবে কাজ করে" },
   { href: "/#why", label: "কেন দেখভাল" },
   { href: "/#expat", label: "প্রবাসীদের জন্য" },
+  { href: "/#team", label: "আমাদের টিম" },
   { href: "/#faq", label: "প্রশ্নোত্তর" },
 ];
 
@@ -35,10 +36,10 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a
-            href="tel:01XXXXXXXXX"
+            href="tel:01897601257"
             className="flex items-center gap-2 text-sm font-semibold text-emerald-700"
           >
-            <Phone className="h-4 w-4" /> 01XXXXXXXXX
+            <Phone className="h-4 w-4" /> 01897601257
           </a>
           <PremiumButton href="/login" variant="outline" className="!px-5 !py-2.5 !text-sm">
             লগইন
