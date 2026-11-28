@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Booking from "@/models/Booking";
 import { bookingSchema } from "@/validations/booking";
+import { getSession } from "@/lib/session";
 
 function makeBookingId() {
-  // O, 0, I, 1 বাদ, যাতে ফোনে বলতে ভুল না হয়
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let id = "";
   for (let i = 0; i < 6; i++) {
@@ -15,6 +15,14 @@ function makeBookingId() {
 
 export async function POST(req: Request) {
   try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json(
+        { message: "বুকিং করতে আগে লগইন করুন" },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const parsed = bookingSchema.safeParse(body);
 
@@ -33,6 +41,7 @@ export async function POST(req: Request) {
       try {
         booking = await Booking.create({
           bookingId: makeBookingId(),
+          user: session.user.id,
           contactName: d.contactName,
           contactPhone: d.contactPhone,
           patientName: d.patientName,
@@ -47,7 +56,6 @@ export async function POST(req: Request) {
         });
         break;
       } catch (err: any) {
-        // একই আইডি হয়ে গেলে আবার চেষ্টা
         if (err?.code === 11000 && err?.keyPattern?.bookingId) continue;
         throw err;
       }
