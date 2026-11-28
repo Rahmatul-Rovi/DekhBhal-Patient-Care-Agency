@@ -2,6 +2,7 @@
 
 import { useState, ReactNode } from "react";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Send } from "lucide-react";
 import {
@@ -39,21 +40,23 @@ function Field({
 
 export default function BookingForm({
   defaultService,
+  defaultName,
 }: {
   defaultService: string;
+  defaultName: string;
 }) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const today = new Date().toISOString().split("T")[0];
 
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<BookingFormData>({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
-      contactName: "",
+      contactName: defaultName,
       contactPhone: "",
       patientName: "",
       patientAge: "",
@@ -91,7 +94,7 @@ export default function BookingForm({
         confirmButtonColor: "#059669",
         confirmButtonText: "ঠিক আছে",
       });
-      reset();
+      router.push("/dashboard");
     } catch {
       showError("ইন্টারনেট সমস্যা", "সংযোগ পরীক্ষা করে আবার চেষ্টা করুন");
     } finally {

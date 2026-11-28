@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import BookingForm from "@/components/book/BookingForm";
+import { getSession } from "@/lib/session";
 import { serviceKeys, type ServiceKey } from "@/validations/booking";
 
 export const metadata = {
@@ -11,6 +13,13 @@ export default async function BookPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   const { service } = await searchParams;
+
+  const session = await getSession();
+  if (!session) {
+    const back = service ? `/book?service=${encodeURIComponent(service)}` : "/book";
+    redirect(`/login?next=${encodeURIComponent(back)}`);
+  }
+
   const defaultService = serviceKeys.includes(service as ServiceKey)
     ? (service as ServiceKey)
     : "";
@@ -31,7 +40,10 @@ export default async function BookPage({
           </p>
         </div>
 
-        <BookingForm defaultService={defaultService} />
+        <BookingForm
+          defaultService={defaultService}
+          defaultName={session.user.name}
+        />
       </div>
     </main>
   );

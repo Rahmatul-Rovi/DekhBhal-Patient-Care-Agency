@@ -3,6 +3,7 @@ import { Schema, models, model } from "mongoose";
 const BookingSchema = new Schema(
   {
     bookingId: { type: String, required: true, unique: true },
+        user: { type: String, index: true },
 
     // যিনি বুক করছেন
     contactName: { type: String, required: true },
