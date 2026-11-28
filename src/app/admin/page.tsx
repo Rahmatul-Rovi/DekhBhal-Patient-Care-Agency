@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ShieldAlert } from "lucide-react";
+import { connectDB } from "@/lib/db";
+import Booking from "@/models/Booking";
+import { getSession } from "@/lib/session";
+import AdminBookings, { type BookingRow } from "@/components/admin/AdminBookings";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Admin | Dekhbhal | দেখভাল" };
+
+export default async function AdminPage() {
+  const session = await getSession();
+  if (!session) redirect("/login?next=/admin");
+
+  if (session.user.role !== "admin") {
+    return (
+      <main className="flex min-h-[60vh] items-center justify-center px-5">
+        <div className="max-w-md rounded-3xl border border-red-100 bg-white p-10 text-center shadow-xl">
+          <ShieldAlert className="mx-auto h-14 w-14 text-red-500" />
+          <h1 className="mt-4 text-2xl font-bold text-gray-900">অনুমতি নেই</h1>
+          <p className="mt-2 text-gray-600">
+            এই পেজ শুধু অ্যাডমিনদের জন্য।
+          </p>
+          <Link href="/" className="mt-5 inline-block font-semibold text-emerald-700 hover:underline">
+            হোমে ফিরে যান
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  await connectDB();
+  const docs = await Booking.find().sort({ createdAt: -1 }).limit(500).lean();
+
+  const bookings: BookingRow[] = docs.map((d: any) => ({
+    bookingId: d.bookingId,
+    contactName: d.contactName,
+    contactPhone: d.contactPhone,
+    patientName: d.patientName,
+    patientAge: d.patientAge,
+    patientCondition: d.patientCondition || "",
+    serviceType: d.serviceType,
+    area: d.area,
+    address: d.address,
+    startDate: new Date(d.startDate).toISOString(),
+    durationDays: d.durationDays,
+    notes: d.notes || "",
+    status: d.status,
+    assignedTo: d.assignedTo || "",
+    adminNote: d.adminNote || "",
+    createdAt: new Date(d.createdAt).toISOString(),
+  }));
+
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-green-50 py-10">
+      <div className="mx-auto max-w-6xl px-5">
+        <AdminBookings bookings={bookings} />
+      </div>
+    </main>
+  );
+}
