@@ -1,17 +1,16 @@
 "use client";
 
 import { useState, ReactNode } from "react";
-import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Send } from "lucide-react";
-import {
-  bookingSchema,
-  type BookingFormData,
-} from "@/validations/booking";
+import { bookingSchema, type BookingFormData } from "@/validations/booking";
 import { services, dhakaAreas } from "@/lib/services";
 import { showError } from "@/lib/alert";
 import Swal from "sweetalert2";
+
+type SavedPatient = { id: string; name: string; age: number; condition: string };
 
 const inputCls =
   "w-full rounded-xl border border-emerald-200 bg-white px-4 py-3 text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100";
@@ -41,17 +40,22 @@ function Field({
 export default function BookingForm({
   defaultService,
   defaultName,
+  patients,
 }: {
   defaultService: string;
   defaultName: string;
+  patients: SavedPatient[];
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [selectedPatient, setSelectedPatient] = useState("");
+  const [saveProfile, setSaveProfile] = useState(true);
   const today = new Date().toISOString().split("T")[0];
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<BookingFormData>({
     resolver: zodResolver(bookingSchema),
@@ -70,6 +74,15 @@ export default function BookingForm({
     },
   });
 
+  const pickPatient = (id: string) => {
+    setSelectedPatient(id);
+    const p = patients.find((x) => x.id === id);
+    if (!p) return;
+    setValue("patientName", p.name, { shouldValidate: true });
+    setValue("patientAge", String(p.age), { shouldValidate: true });
+    setValue("patientCondition", p.condition);
+  };
+
   const onSubmit = async (data: BookingFormData) => {
     setLoading(true);
     try {
@@ -85,12 +98,25 @@ export default function BookingForm({
         return;
       }
 
+      // নতুন রোগী হলে প্রোফাইলে সেভ (ব্যর্থ হলেও বুকিং ঠিক থাকবে)
+      if (saveProfile && !selectedPatient) {
+        fetch("/api/patients", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: data.patientName,
+            age: Number(data.patientAge),
+            condition: data.patientCondition || "",
+          }),
+        }).catch(() => {});
+      }
+
       await Swal.fire({
         icon: "success",
         title: "বুকিং গ্রহণ করা হয়েছে!",
         html: `<p>আপনার বুকিং আইডি</p>
                <p style="font-size:26px;font-weight:700;color:#059669;margin:8px 0">${json.bookingId}</p>
-               <p style="color:#6b7280">আইডিটি সংরক্ষণ করুন। আমরা শীঘ্রই আপনাকে ফোন করে নিশ্চিত করব।</p>`,
+               <p style="color:#6b7280">আমরা শীঘ্রই আপনাকে ফোন করে নিশ্চিত করব।</p>`,
         confirmButtonColor: "#059669",
         confirmButtonText: "ঠিক আছে",
       });
@@ -107,24 +133,40 @@ export default function BookingForm({
       onSubmit={handleSubmit(onSubmit)}
       className="mt-10 space-y-8 rounded-3xl border border-emerald-100 bg-white p-6 shadow-xl shadow-emerald-100/60 md:p-9"
     >
-      {/* সেবা */}
       <div>
         <h2 className="mb-4 text-lg font-bold text-emerald-700">১. কী সেবা লাগবে</h2>
         <Field label="সেবার ধরন" required error={errors.serviceType?.message}>
           <select {...register("serviceType")} className={inputCls}>
             <option value="">-- সেবা বেছে নিন --</option>
             {services.map((s) => (
-              <option key={s.key} value={s.key}>
-                {s.title}
-              </option>
+              <option key={s.key} value={s.key}>{s.title}</option>
             ))}
           </select>
         </Field>
       </div>
 
-      {/* রোগী */}
       <div>
         <h2 className="mb-4 text-lg font-bold text-emerald-700">২. রোগীর তথ্য</h2>
+
+        {patients.length > 0 && (
+          <div className="mb-5">
+            <Field label="সেভ করা রোগী থেকে বেছে নিন">
+              <select
+                value={selectedPatient}
+                onChange={(e) => pickPatient(e.target.value)}
+                className={inputCls}
+              >
+                <option value="">-- নতুন রোগী --</option>
+                {patients.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.age} বছর)
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+        )}
+
         <div className="grid gap-5 md:grid-cols-2">
           <Field label="রোগীর নাম" required error={errors.patientName?.message}>
             <input {...register("patientName")} className={inputCls} placeholder="যেমন: আব্দুল করিম" />
@@ -143,9 +185,20 @@ export default function BookingForm({
             />
           </Field>
         </div>
+
+        {!selectedPatient && (
+          <label className="mt-4 flex items-center gap-2 text-sm font-medium text-gray-700">
+            <input
+              type="checkbox"
+              checked={saveProfile}
+              onChange={(e) => setSaveProfile(e.target.checked)}
+              className="h-4 w-4 accent-emerald-600"
+            />
+            পরের বার সহজে বুক করতে এই রোগীর তথ্য সেভ রাখুন
+          </label>
+        )}
       </div>
 
-      {/* স্থান ও সময় */}
       <div>
         <h2 className="mb-4 text-lg font-bold text-emerald-700">৩. কোথায় ও কখন</h2>
         <div className="grid gap-5 md:grid-cols-2">
@@ -171,7 +224,6 @@ export default function BookingForm({
         </div>
       </div>
 
-      {/* যোগাযোগ */}
       <div>
         <h2 className="mb-4 text-lg font-bold text-emerald-700">৪. আপনার যোগাযোগ</h2>
         <div className="grid gap-5 md:grid-cols-2">
