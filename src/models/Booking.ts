@@ -3,18 +3,15 @@ import { Schema, models, model } from "mongoose";
 const BookingSchema = new Schema(
   {
     bookingId: { type: String, required: true, unique: true },
-        user: { type: String, index: true },
+    user: { type: String, index: true },
 
-    // যিনি বুক করছেন
     contactName: { type: String, required: true },
     contactPhone: { type: String, required: true },
 
-    // রোগী
     patientName: { type: String, required: true },
     patientAge: { type: Number, required: true },
     patientCondition: { type: String },
 
-    // সেবা
     serviceType: {
       type: String,
       enum: [
@@ -33,8 +30,9 @@ const BookingSchema = new Schema(
     durationDays: { type: Number, default: 1 },
     notes: { type: String },
 
-    // Admin পরে ঠিক করবে
-    caregiver: { type: Schema.Types.ObjectId, ref: "User" },
+    caregiver: { type: Schema.Types.ObjectId, ref: "Caregiver" },
+    assignedTo: { type: String },
+    adminNote: { type: String },
     status: {
       type: String,
       enum: ["pending", "confirmed", "ongoing", "completed", "cancelled"],

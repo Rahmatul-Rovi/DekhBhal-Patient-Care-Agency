@@ -12,6 +12,7 @@
     "@hookform/resolvers": "^7.0.9",
     "bcryptjs": "^3.0.3",
     "better-auth": "^1.7.29",
+    "cloudinary": "^2.11.0",
     "date-fns": "^4.4.0",
     "lucide-react": "^1.81.0",
     "mongodb": "^7.9.1",
