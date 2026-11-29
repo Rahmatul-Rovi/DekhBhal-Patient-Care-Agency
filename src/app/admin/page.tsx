@@ -3,10 +3,14 @@ import { redirect } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
 import { connectDB } from "@/lib/db";
 import Booking from "@/models/Booking";
+import Caregiver from "@/models/Caregiver";
 import { getSession } from "@/lib/session";
-import AdminBookings, { type BookingRow } from "@/components/admin/AdminBookings";
+import AdminNav from "@/components/admin/AdminNav";
+import AdminBookings, {
+  type BookingRow,
+  type CaregiverOption,
+} from "@/components/admin/AdminBookings";
 
-export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin | Dekhbhal | দেখভাল" };
 
 export default async function AdminPage() {
@@ -19,9 +23,7 @@ export default async function AdminPage() {
         <div className="max-w-md rounded-3xl border border-red-100 bg-white p-10 text-center shadow-xl">
           <ShieldAlert className="mx-auto h-14 w-14 text-red-500" />
           <h1 className="mt-4 text-2xl font-bold text-gray-900">অনুমতি নেই</h1>
-          <p className="mt-2 text-gray-600">
-            এই পেজ শুধু অ্যাডমিনদের জন্য।
-          </p>
+          <p className="mt-2 text-gray-600">এই পেজ শুধু অ্যাডমিনদের জন্য।</p>
           <Link href="/" className="mt-5 inline-block font-semibold text-emerald-700 hover:underline">
             হোমে ফিরে যান
           </Link>
@@ -32,6 +34,9 @@ export default async function AdminPage() {
 
   await connectDB();
   const docs = await Booking.find().sort({ createdAt: -1 }).limit(500).lean();
+  const cgDocs: any[] = await Caregiver.find({ verified: true, active: true })
+    .sort({ name: 1 })
+    .lean();
 
   const bookings: BookingRow[] = docs.map((d: any) => ({
     bookingId: d.bookingId,
@@ -47,15 +52,24 @@ export default async function AdminPage() {
     durationDays: d.durationDays,
     notes: d.notes || "",
     status: d.status,
+    caregiverId: d.caregiver ? String(d.caregiver) : "",
     assignedTo: d.assignedTo || "",
     adminNote: d.adminNote || "",
     createdAt: new Date(d.createdAt).toISOString(),
   }));
 
+  const caregivers: CaregiverOption[] = cgDocs.map((c) => ({
+    id: String(c._id),
+    name: c.name,
+    area: c.area || "",
+    experienceYears: c.experienceYears || 0,
+  }));
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-green-50 py-10">
       <div className="mx-auto max-w-6xl px-5">
-        <AdminBookings bookings={bookings} />
+        <AdminNav />
+        <AdminBookings bookings={bookings} caregivers={caregivers} />
       </div>
     </main>
   );
