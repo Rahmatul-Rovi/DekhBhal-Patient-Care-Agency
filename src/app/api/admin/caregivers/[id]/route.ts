@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
+import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import Caregiver from "@/models/Caregiver";
 import { getSession } from "@/lib/session";
-import { caregiverSchema } from "@/validations/caregiver";
+
+const schema = z.object({
+  applicationStatus: z.enum(["pending", "approved", "rejected"]).optional(),
+  verified: z.boolean().optional(),
+  active: z.boolean().optional(),
+  adminNote: z.string().trim().max(500).optional(),
+});
 
 export async function PATCH(
   req: Request,
@@ -19,12 +26,9 @@ export async function PATCH(
     return NextResponse.json({ message: "আইডি সঠিক নয়" }, { status: 400 });
   }
 
-  const parsed = caregiverSchema.partial().safeParse(await req.json().catch(() => ({})));
+  const parsed = schema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
-    return NextResponse.json(
-      { message: parsed.error.issues[0]?.message || "তথ্য সঠিক নয়" },
-      { status: 400 }
-    );
+    return NextResponse.json({ message: "তথ্য সঠিক নয়" }, { status: 400 });
   }
 
   await connectDB();
