@@ -1,58 +1,147 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Menu, X, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import Logo from "./Logo";
 import PremiumButton from "./PremiumButton";
 import { authClient } from "@/lib/auth-client";
 
-const links = [
+const mainLinks = [
   { href: "/#services", label: "সেবাসমূহ" },
   { href: "/#how", label: "কীভাবে কাজ করে" },
+  { href: "/track", label: "বুকিং ট্র্যাক" },
+  { href: "/join", label: "সেবাকর্মী হোন" },
+];
+
+const moreLinks = [
   { href: "/#why", label: "কেন দেখভাল" },
   { href: "/#expat", label: "প্রবাসীদের জন্য" },
   { href: "/#team", label: "আমাদের টিম" },
-  { href: "/track", label: "বুকিং ট্র্যাক" },
   { href: "/#faq", label: "প্রশ্নোত্তর" },
 ];
 
+const allLinks = [...mainLinks, ...moreLinks];
+
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const isAdmin = user?.role === "admin";
 
+  const closeAll = () => {
+    setOpen(false);
+    setMoreOpen(false);
+  };
+
+  // পেজ বদলালে মেনু বন্ধ
+  useEffect(() => {
+    closeAll();
+  }, [pathname]);
+
+  // Esc চাপলে বন্ধ
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAll();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  // ড্রপডাউনের বাইরে চাপলে বন্ধ
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  // মোবাইল মেনু খোলা থাকলে পেছনের পেজ স্ক্রল বন্ধ
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // /#faq এর মতো লিংকে একই পেজে থাকলেও মেনু বন্ধ করে স্ক্রল করবে
+  const goTo = (href: string) => {
+    closeAll();
+    if (href.startsWith("/#") && pathname === "/") {
+      const el = document.getElementById(href.slice(2));
+      if (el) {
+        // মেনু বন্ধ হওয়ার পর স্ক্রল
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50);
+      }
+    }
+  };
+
   const logout = async () => {
     await authClient.signOut();
-    setOpen(false);
+    closeAll();
     router.push("/");
     router.refresh();
   };
 
+  const linkCls =
+    "text-[15px] font-medium text-gray-600 transition-colors hover:text-emerald-600";
   const smallBtn =
     "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/85 backdrop-blur-lg">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
+    <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/90 backdrop-blur-lg">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5">
         <Logo />
 
-        <nav className="hidden items-center gap-6 xl:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-[15px] font-medium text-gray-600 transition-colors hover:text-emerald-600"
-            >
+        {/* ডেস্কটপ লিংক */}
+        <nav className="hidden items-center gap-7 lg:flex">
+          {mainLinks.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => goTo(l.href)} className={linkCls}>
               {l.label}
-            </a>
+            </Link>
           ))}
+
+          <div className="relative" ref={moreRef}>
+            <button
+              onClick={() => setMoreOpen((v) => !v)}
+              className={`${linkCls} inline-flex items-center gap-1`}
+              aria-expanded={moreOpen}
+            >
+              আরও
+              <ChevronDown className={`h-4 w-4 transition ${moreOpen ? "rotate-180" : ""}`} />
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-3 w-52 rounded-2xl border border-emerald-100 bg-white p-2 shadow-xl shadow-emerald-100/60">
+                {moreLinks.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => goTo(l.href)}
+                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        {/* ডেস্কটপ বাটন */}
+        <div className="hidden items-center gap-2 lg:flex">
           {isPending ? null : user ? (
             <>
               {isAdmin && (
@@ -69,12 +158,12 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <PremiumButton href="/login" variant="outline" className="!px-5 !py-2.5 !text-sm">
+              <Link href="/login" className={`${smallBtn} text-emerald-700 hover:bg-emerald-50`}>
                 লগইন
-              </PremiumButton>
-              <PremiumButton href="/register" variant="outline" className="!px-5 !py-2.5 !text-sm">
+              </Link>
+              <Link href="/register" className={`${smallBtn} text-emerald-700 hover:bg-emerald-50`}>
                 রেজিস্টার
-              </PremiumButton>
+              </Link>
             </>
           )}
           <PremiumButton href="/book" className="!px-5 !py-2.5 !text-sm">
@@ -82,31 +171,34 @@ export default function Navbar() {
           </PremiumButton>
         </div>
 
+        {/* মোবাইল মেনু বাটন */}
         <button
-          onClick={() => setOpen(!open)}
-          className="rounded-xl p-2 text-emerald-700 hover:bg-emerald-50 xl:hidden"
+          onClick={() => setOpen((v) => !v)}
+          className="rounded-xl p-2 text-emerald-700 hover:bg-emerald-50 lg:hidden"
           aria-label="মেনু"
+          aria-expanded={open}
         >
           {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
         </button>
       </div>
 
+      {/* মোবাইল মেনু */}
       {open && (
-        <div className="border-t border-emerald-100 bg-white px-5 pb-6 pt-3 xl:hidden">
+        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-emerald-100 bg-white px-5 pb-8 pt-3 lg:hidden">
           <div className="flex flex-col">
-            {links.map((l) => (
-              <a
+            {allLinks.map((l) => (
+              <Link
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
+                onClick={() => goTo(l.href)}
                 className="rounded-xl px-3 py-3 font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
 
-          <div className="mt-4 flex flex-col gap-3">
+          <div className="mt-4 flex flex-col gap-3 border-t border-emerald-100 pt-4">
             {user ? (
               <>
                 <p className="px-1 text-sm text-gray-500">

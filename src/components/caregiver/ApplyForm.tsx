@@ -184,13 +184,13 @@ export default function ApplyForm() {
             </select>
           </Field>
           <Field label="বয়স" required>
-            <input className={inputCls} inputMode="numeric" placeholder="যেমন: 32" value={data.age} onChange={(e) => set("age", e.target.value)} required />
+            <input className={inputCls} inputMode="numeric" placeholder="যেমন: 23" value={data.age} onChange={(e) => set("age", e.target.value)} required />
           </Field>
           <Field label="ইমেইল (ঐচ্ছিক)">
             <input type="email" className={inputCls} value={data.email} onChange={(e) => set("email", e.target.value)} />
           </Field>
           <Field label="শিক্ষাগত যোগ্যতা">
-            <input className={inputCls} placeholder="যেমন: এসএসসি" value={data.education} onChange={(e) => set("education", e.target.value)} />
+            <input className={inputCls} placeholder="যেমন: এইচএসসি" value={data.education} onChange={(e) => set("education", e.target.value)} />
           </Field>
         </div>
       </section>

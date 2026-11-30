@@ -30,6 +30,7 @@ export default function Footer() {
             <li><a href="/#how" className="hover:text-emerald-600">কীভাবে কাজ করে</a></li>
             <li><a href="/#why" className="hover:text-emerald-600">কেন দেখভাল</a></li>
             <li><a href="/#team" className="hover:text-emerald-600">আমাদের টিম</a></li>
+            <li><a href="/join" className="hover:text-emerald-600">সেবাকর্মী হিসেবে যোগ দিন</a></li>
             <li><a href="/#faq" className="hover:text-emerald-600">প্রশ্নোত্তর</a></li>
             <li><a href="/login" className="hover:text-emerald-600">লগইন</a></li>
             <li><a href="/register" className="hover:text-emerald-600">রেজিস্ট্রেশন</a></li>
