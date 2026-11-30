@@ -15,21 +15,20 @@ import Logo from "./Logo";
 import PremiumButton from "./PremiumButton";
 import { authClient } from "@/lib/auth-client";
 
-const mainLinks = [
+const baseLinks = [
   { href: "/#services", label: "সেবাসমূহ" },
   { href: "/#how", label: "কীভাবে কাজ করে" },
+  { href: "/#team", label: "আমাদের টিম" },
   { href: "/track", label: "বুকিং ট্র্যাক" },
   { href: "/join", label: "সেবাকর্মী হোন" },
 ];
 
-const moreLinks = [
+const expatLink = { href: "/#expat", label: "প্রবাসীদের জন্য" };
+
+const otherLinks = [
   { href: "/#why", label: "কেন দেখভাল" },
-  { href: "/#expat", label: "প্রবাসীদের জন্য" },
-  { href: "/#team", label: "আমাদের টিম" },
   { href: "/#faq", label: "প্রশ্নোত্তর" },
 ];
-
-const allLinks = [...mainLinks, ...moreLinks];
 
 export default function Navbar() {
   const router = useRouter();
@@ -40,6 +39,12 @@ export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const isAdmin = user?.role === "admin";
+
+  // লগইন না থাকলে প্রবাসী লিংক মূল মেনুতে, থাকলে "আরও" এর ভেতরে
+  // সেশন লোড হওয়ার সময় লিংকটা লুকানো থাকে (লাফ এড়াতে)
+  const mainLinks = isPending ? baseLinks : user ? baseLinks : [...baseLinks, expatLink];
+  const moreLinks = isPending ? otherLinks : user ? [expatLink, ...otherLinks] : otherLinks;
+  const allLinks = [...mainLinks, ...moreLinks];
 
   const closeAll = () => {
     setOpen(false);
@@ -83,7 +88,6 @@ export default function Navbar() {
     if (href.startsWith("/#") && pathname === "/") {
       const el = document.getElementById(href.slice(2));
       if (el) {
-        // মেনু বন্ধ হওয়ার পর স্ক্রল
         setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50);
       }
     }
@@ -107,7 +111,7 @@ export default function Navbar() {
         <Logo />
 
         {/* ডেস্কটপ লিংক */}
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
           {mainLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => goTo(l.href)} className={linkCls}>
               {l.label}
