@@ -1,14 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
 import { kindLabel } from "@/lib/updateKinds";
-import DeleteUpdateButton from "../admin/DeleteUpdateButton";
-
+import DeleteUpdateButton from "@/components/admin/DeleteUpdateButton";
 
 export type TimelineItem = {
   id: string;
   kind: string;
   message: string;
-  images: string[]; // সাইন করা URL
+  images: string[];
   createdAt: string;
+  by?: string;
+  byRole?: string;
 };
 
 const fmt = (iso: string) =>
@@ -72,8 +73,14 @@ export default function Timeline({
               </div>
             )}
 
+            <p className="mt-3 text-xs text-gray-400">
+              {u.byRole === "caregiver" && u.by
+                ? `আপডেট দিয়েছেন: ${u.by} (সেবাকর্মী)`
+                : "আপডেট দিয়েছেন: দেখভাল টিম"}
+            </p>
+
             {canDelete && (
-              <div className="mt-3 text-right">
+              <div className="mt-2 text-right">
                 <DeleteUpdateButton id={u.id} />
               </div>
             )}
