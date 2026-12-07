@@ -5,6 +5,8 @@ import Booking from "@/models/Booking";
 import Caregiver from "@/models/Caregiver";
 import { getSession } from "@/lib/session";
 import { STATUS_LIST } from "@/lib/status";
+import { services } from "@/lib/services";
+import { notifyCaregiver } from "@/lib/notify";
 
 export async function PATCH(
   req: Request,
@@ -34,6 +36,8 @@ export async function PATCH(
   };
 
   const caregiverId = String(body.caregiverId || "");
+  const previousId = String(current.caregiver || "");
+  let newCg: any = null;
 
   if (!caregiverId) {
     update.assignedTo = "";
@@ -42,24 +46,65 @@ export async function PATCH(
     if (!mongoose.isValidObjectId(caregiverId)) {
       return NextResponse.json({ message: "সেবাকর্মী সঠিক নয়" }, { status: 400 });
     }
-    const cg: any = await Caregiver.findById(caregiverId).lean();
-    if (!cg) {
+    newCg = await Caregiver.findById(caregiverId).lean();
+    if (!newCg) {
       return NextResponse.json({ message: "সেবাকর্মী পাওয়া যায়নি" }, { status: 404 });
     }
 
-    // নতুন কাউকে বসালে তাকে ভেরিফাইড ও সক্রিয় হতে হবে
-    const changed = String(current.caregiver || "") !== caregiverId;
-    if (changed && (!cg.verified || !cg.active)) {
+    const changed = previousId !== caregiverId;
+    if (changed && (!newCg.verified || !newCg.active)) {
       return NextResponse.json(
         { message: "শুধু ভেরিফাইড ও সক্রিয় সেবাকর্মী অ্যাসাইন করা যাবে" },
         { status: 400 }
       );
     }
 
-    update.caregiver = cg._id;
-    update.assignedTo = cg.name;
+    update.caregiver = newCg._id;
+    update.assignedTo = newCg.name;
   }
 
   await Booking.findOneAndUpdate({ bookingId: id }, update);
+
+  try {
+    const title = services.find((s) => s.key === current.serviceType)?.title || "সেবা";
+    const date = new Date(current.startDate).toLocaleDateString("bn-BD", {
+      timeZone: "Asia/Dhaka",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+
+    if (newCg && previousId !== caregiverId) {
+      await notifyCaregiver({
+        caregiverId,
+        email: newCg.email,
+        name: newCg.name,
+        title: "নতুন কাজ অ্যাসাইন করা হয়েছে",
+        message: `বুকিং ${id}: ${title}, ${current.area}, ${date} থেকে ${current.durationDays} দিন। বিস্তারিত দেখতে প্যানেলে যান।`,
+        bookingId: id,
+        path: `/caregiver/bookings/${id}`,
+        button: "কাজ দেখুন",
+      });
+    }
+
+    if (previousId && previousId !== caregiverId) {
+      const old: any = await Caregiver.findById(previousId).lean();
+      if (old) {
+        await notifyCaregiver({
+          caregiverId: previousId,
+          email: old.email,
+          name: old.name,
+          title: "কাজ থেকে সরানো হয়েছে",
+          message: `বুকিং ${id} থেকে আপনাকে সরিয়ে নেওয়া হয়েছে।`,
+          bookingId: id,
+          path: "/caregiver",
+          button: "প্যানেলে যান",
+        });
+      }
+    }
+  } catch (e) {
+    console.error("Notification error:", e);
+  }
+
   return NextResponse.json({ ok: true });
 }
