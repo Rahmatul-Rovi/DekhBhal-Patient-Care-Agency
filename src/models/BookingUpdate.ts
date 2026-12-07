@@ -7,6 +7,7 @@ const BookingUpdateSchema = new Schema(
     message: { type: String, required: true },
     images: { type: [String], default: [] },
     createdBy: { type: String, default: "" },
+    byRole: { type: String, default: "admin" }, // admin | caregiver
   },
   { timestamps: true }
 );
