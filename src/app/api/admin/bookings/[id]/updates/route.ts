@@ -33,6 +33,7 @@ export async function POST(
     bookingId: id,
     ...parsed.data,
     createdBy: session.user.name,
+    byRole: "admin",
   });
 
   return NextResponse.json({ ok: true }, { status: 201 });

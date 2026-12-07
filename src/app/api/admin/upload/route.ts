@@ -1,18 +1,21 @@
 import { NextResponse } from "next/server";
 import { cloudinary, signedUrl } from "@/lib/cloudinary";
-import { getSession } from "@/lib/session";
+import { getCaregiverContext } from "@/lib/caregiverAuth";
 
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 
 export async function POST(req: Request) {
-  const session = await getSession();
-  if (!session || session.user.role !== "admin") {
+  const { session, caregiver } = await getCaregiverContext();
+  const isAdmin = session?.user.role === "admin";
+
+  if (!isAdmin && !caregiver) {
     return NextResponse.json({ message: "অনুমতি নেই" }, { status: 401 });
   }
 
   const form = await req.formData();
   const file = form.get("file");
-  const folder = form.get("folder") === "caregivers" ? "caregivers" : "updates";
+  // সেবাকর্মী শুধু আপডেটের ছবি দিতে পারবে
+  const folder = isAdmin && form.get("folder") === "caregivers" ? "caregivers" : "updates";
 
   if (!(file instanceof File)) {
     return NextResponse.json({ message: "ফাইল পাওয়া যায়নি" }, { status: 400 });
