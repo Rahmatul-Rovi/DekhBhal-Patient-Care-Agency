@@ -6,10 +6,18 @@ import { useRouter } from "next/navigation";
 import { ImagePlus, Loader2, Send, X } from "lucide-react";
 import { updateKinds } from "@/lib/updateKinds";
 import { uploadImage } from "@/lib/uploadImage";
+import { compressImage } from "@/lib/imageCompress";
 import { showError, showToast } from "@/lib/alert";
 
-export default function UpdateComposer({ bookingId }: { bookingId: string }) {
+export default function UpdateComposer({
+  bookingId,
+  endpoint,
+}: {
+  bookingId: string;
+  endpoint?: string;
+}) {
   const router = useRouter();
+  const url = endpoint || `/api/admin/bookings/${bookingId}/updates`;
   const [kind, setKind] = useState("general");
   const [message, setMessage] = useState("");
   const [images, setImages] = useState<{ publicId: string; url: string }[]>([]);
@@ -20,10 +28,13 @@ export default function UpdateComposer({ bookingId }: { bookingId: string }) {
     if (!files) return;
     setUploading(true);
     try {
+      let count = images.length;
       for (const f of Array.from(files)) {
-        if (images.length >= 6) break;
-        const r = await uploadImage(f, "updates");
+        if (count >= 6) break;
+        const small = await compressImage(f, 1800, 0.85);
+        const r = await uploadImage(small, "updates");
         setImages((prev) => [...prev, r]);
+        count++;
       }
     } catch (e: any) {
       showError("ছবি আপলোড হয়নি", e.message);
@@ -36,7 +47,7 @@ export default function UpdateComposer({ bookingId }: { bookingId: string }) {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await fetch(`/api/admin/bookings/${bookingId}/updates`, {
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind, message, images: images.map((i) => i.publicId) }),
@@ -112,7 +123,7 @@ export default function UpdateComposer({ bookingId }: { bookingId: string }) {
           <input
             type="file"
             multiple
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/*"
             className="hidden"
             onChange={(e) => {
               onFiles(e.target.files);
@@ -131,7 +142,7 @@ export default function UpdateComposer({ bookingId }: { bookingId: string }) {
         </button>
       </div>
       <p className="mt-3 text-xs text-gray-500">
-        ছবি সর্বোচ্চ ৬টি, প্রতিটি ৪ MB এর কম। প্রেসক্রিপশন বা রিপোর্টের ছবি তুলে দিন।
+        ছবি সর্বোচ্চ ৬টি। প্রেসক্রিপশন বা রিপোর্টের ছবি পরিষ্কার করে তুলে দিন।
       </p>
     </form>
   );
