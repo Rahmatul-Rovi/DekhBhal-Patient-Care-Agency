@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Bell,
   ChevronDown,
   LayoutDashboard,
   LogOut,
@@ -35,13 +36,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [cg, setCg] = useState({ isCaregiver: false, unread: 0 });
   const moreRef = useRef<HTMLDivElement>(null);
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const isAdmin = user?.role === "admin";
 
-  // লগইন না থাকলে প্রবাসী লিংক মূল মেনুতে, থাকলে "আরও" এর ভেতরে
-  // সেশন লোড হওয়ার সময় লিংকটা লুকানো থাকে (লাফ এড়াতে)
   const mainLinks = isPending ? baseLinks : user ? baseLinks : [...baseLinks, expatLink];
   const moreLinks = isPending ? otherLinks : user ? [expatLink, ...otherLinks] : otherLinks;
   const allLinks = [...mainLinks, ...moreLinks];
@@ -51,19 +51,32 @@ export default function Navbar() {
     setMoreOpen(false);
   };
 
-  // পেজ বদলালে মেনু বন্ধ
+  // সেবাকর্মী কিনা ও নতুন নোটিফিকেশন কতগুলো (পেজ বদলালে নতুন করে দেখে)
+  useEffect(() => {
+    if (!user) {
+      setCg({ isCaregiver: false, unread: 0 });
+      return;
+    }
+    let alive = true;
+    fetch("/api/caregiver/me")
+      .then((r) => r.json())
+      .then((j) => alive && setCg({ isCaregiver: !!j.isCaregiver, unread: j.unread || 0 }))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [user?.id, pathname]);
+
   useEffect(() => {
     closeAll();
   }, [pathname]);
 
-  // Esc চাপলে বন্ধ
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAll();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  // ড্রপডাউনের বাইরে চাপলে বন্ধ
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
@@ -74,7 +87,6 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  // মোবাইল মেনু খোলা থাকলে পেছনের পেজ স্ক্রল বন্ধ
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -82,7 +94,6 @@ export default function Navbar() {
     };
   }, [open]);
 
-  // /#faq এর মতো লিংকে একই পেজে থাকলেও মেনু বন্ধ করে স্ক্রল করবে
   const goTo = (href: string) => {
     closeAll();
     if (href.startsWith("/#") && pathname === "/") {
@@ -96,6 +107,7 @@ export default function Navbar() {
   const logout = async () => {
     await authClient.signOut();
     closeAll();
+    setCg({ isCaregiver: false, unread: 0 });
     router.push("/");
     router.refresh();
   };
@@ -104,6 +116,13 @@ export default function Navbar() {
     "text-[15px] font-medium text-gray-600 transition-colors hover:text-emerald-600";
   const smallBtn =
     "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition";
+
+  const Badge = () =>
+    cg.unread > 0 ? (
+      <span className="rounded-full bg-red-500 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
+        {cg.unread}
+      </span>
+    ) : null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/90 backdrop-blur-lg">
@@ -153,6 +172,11 @@ export default function Navbar() {
                   <ShieldCheck className="h-4 w-4" /> অ্যাডমিন
                 </Link>
               )}
+              {cg.isCaregiver && (
+                <Link href="/caregiver" className={`${smallBtn} bg-emerald-600 text-white hover:bg-emerald-700`}>
+                  <Bell className="h-4 w-4" /> সেবাকর্মী প্যানেল <Badge />
+                </Link>
+              )}
               <Link href="/dashboard" className={`${smallBtn} text-emerald-700 hover:bg-emerald-50`}>
                 <LayoutDashboard className="h-4 w-4" /> ড্যাশবোর্ড
               </Link>
@@ -178,11 +202,14 @@ export default function Navbar() {
         {/* মোবাইল মেনু বাটন */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="rounded-xl p-2 text-emerald-700 hover:bg-emerald-50 lg:hidden"
+          className="relative rounded-xl p-2 text-emerald-700 hover:bg-emerald-50 lg:hidden"
           aria-label="মেনু"
           aria-expanded={open}
         >
           {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+          {!open && cg.unread > 0 && (
+            <span className="absolute right-1 top-1 h-3 w-3 rounded-full bg-red-500" />
+          )}
         </button>
       </div>
 
@@ -210,6 +237,11 @@ export default function Navbar() {
                 </p>
                 {isAdmin && (
                   <PremiumButton href="/admin" variant="outline">অ্যাডমিন প্যানেল</PremiumButton>
+                )}
+                {cg.isCaregiver && (
+                  <PremiumButton href="/caregiver">
+                    সেবাকর্মী প্যানেল {cg.unread > 0 && `(${cg.unread} নতুন)`}
+                  </PremiumButton>
                 )}
                 <PremiumButton href="/dashboard" variant="outline">আমার ড্যাশবোর্ড</PremiumButton>
                 <button
