@@ -9,7 +9,7 @@ const phone = z
 export const applySchema = z.object({
   name: z.string().trim().min(2, "আপনার নাম লিখুন").max(80),
   phone,
-  email: z.string().trim().email("সঠিক ইমেইল দিন").or(z.literal("")),
+  email: z.string().trim().toLowerCase().email("সঠিক ইমেইল দিন"),
   gender: z.enum(["male", "female"], { message: "লিঙ্গ বেছে নিন" }),
   age: z
     .string()
