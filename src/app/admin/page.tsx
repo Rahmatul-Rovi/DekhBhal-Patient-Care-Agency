@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/db";
 import Booking from "@/models/Booking";
 import Caregiver from "@/models/Caregiver";
 import { getSession } from "@/lib/session";
+import { signedUrl } from "@/lib/cloudinary";
 import AdminNav from "@/components/admin/AdminNav";
 import AdminBookings, {
   type BookingRow,
@@ -33,10 +34,29 @@ export default async function AdminPage() {
   }
 
   await connectDB();
-  const docs = await Booking.find().sort({ createdAt: -1 }).limit(500).lean();
+  const docs: any[] = await Booking.find().sort({ createdAt: -1 }).limit(500).lean();
   const cgDocs: any[] = await Caregiver.find({ verified: true, active: true })
     .sort({ name: 1 })
     .lean();
+
+  // নিযুক্ত সেবাকর্মীদের তথ্য (ছবি, ফোন, ইমেইল)
+  const assignedIds = Array.from(
+    new Set(docs.filter((d) => d.caregiver).map((d) => String(d.caregiver)))
+  );
+  const assigned: any[] = assignedIds.length
+    ? await Caregiver.find({ _id: { $in: assignedIds } }).lean()
+    : [];
+  const cgMap = new Map(
+    assigned.map((c) => [
+      String(c._id),
+      {
+        name: c.name as string,
+        phone: c.phone as string,
+        email: (c.email || "") as string,
+        photoUrl: c.photoId ? signedUrl(c.photoId, 200) : "",
+      },
+    ])
+  );
 
   const bookings: BookingRow[] = docs.map((d: any) => ({
     bookingId: d.bookingId,
@@ -54,6 +74,7 @@ export default async function AdminPage() {
     status: d.status,
     caregiverId: d.caregiver ? String(d.caregiver) : "",
     assignedTo: d.assignedTo || "",
+    cg: d.caregiver ? cgMap.get(String(d.caregiver)) || null : null,
     adminNote: d.adminNote || "",
     createdAt: new Date(d.createdAt).toISOString(),
   }));
