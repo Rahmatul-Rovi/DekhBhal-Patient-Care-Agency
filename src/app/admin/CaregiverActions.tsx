@@ -10,11 +10,13 @@ type Props = {
   status: "pending" | "approved" | "rejected";
   active: boolean;
   adminNote: string;
+  email: string;
 };
 
-export default function CaregiverActions({ id, status, active, adminNote }: Props) {
+export default function CaregiverActions({ id, status, active, adminNote, email }: Props) {
   const router = useRouter();
   const [note, setNote] = useState(adminNote);
+  const [mail, setMail] = useState(email);
   const [busy, setBusy] = useState("");
 
   const send = async (key: string, body: object, msg: string) => {
@@ -23,7 +25,11 @@ export default function CaregiverActions({ id, status, active, adminNote }: Prop
       const res = await fetch(`/api/admin/caregivers/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adminNote: note, ...body }),
+        body: JSON.stringify({
+          adminNote: note,
+          ...(mail.trim() ? { email: mail.trim() } : {}),
+          ...body,
+        }),
       });
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));
@@ -40,9 +46,13 @@ export default function CaregiverActions({ id, status, active, adminNote }: Prop
   };
 
   const approve = async () => {
+    if (!mail.trim()) {
+      showError("ইমেইল দিন", "সেবাকর্মী এই ইমেইল দিয়ে লগইন করবেন, তাই আগে ইমেইল বসান।");
+      return;
+    }
     const ok = await showConfirm(
       "অনুমোদন দেবেন?",
-      "NID, ছবি ও রেফারেন্স যাচাই করেছেন তো? অনুমোদনের পর এই সেবাকর্মী বুকিংয়ে বসানো যাবে।",
+      "NID, ছবি ও রেফারেন্স যাচাই করেছেন তো? অনুমোদনের পর এই সেবাকর্মী বুকিংয়ে বসানো যাবে ও নিজের প্যানেলে ঢুকতে পারবে।",
       "হ্যাঁ, অনুমোদন দিন"
     );
     if (!ok) return;
@@ -57,10 +67,23 @@ export default function CaregiverActions({ id, status, active, adminNote }: Prop
 
   const btn =
     "inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition disabled:opacity-60";
+  const inputCls =
+    "w-full rounded-xl border border-emerald-200 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100";
 
   return (
     <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-lg shadow-emerald-100/50">
       <h2 className="text-lg font-bold text-emerald-700">সিদ্ধান্ত</h2>
+
+      <label className="mb-1 mt-4 block text-xs font-semibold text-gray-600">
+        লগইন ইমেইল (সেবাকর্মী এই ইমেইল দিয়ে প্যানেলে ঢুকবেন)
+      </label>
+      <input
+        type="email"
+        value={mail}
+        onChange={(e) => setMail(e.target.value)}
+        placeholder="caregiver@gmail.com"
+        className={inputCls}
+      />
 
       <label className="mb-1 mt-4 block text-xs font-semibold text-gray-600">
         অ্যাডমিন নোট (শুধু তুমি দেখবে)
@@ -70,7 +93,7 @@ export default function CaregiverActions({ id, status, active, adminNote }: Prop
         onChange={(e) => setNote(e.target.value)}
         rows={3}
         placeholder="যেমন: রেফারেন্সে ফোন করেছি, ঠিক আছে। সামনাসামনি দেখা হয়েছে।"
-        className="w-full rounded-xl border border-emerald-200 px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+        className={inputCls}
       />
 
       <div className="mt-4 flex flex-wrap gap-3">
@@ -109,12 +132,12 @@ export default function CaregiverActions({ id, status, active, adminNote }: Prop
           </button>
         )}
         <button
-          onClick={() => send("note", {}, "নোট সেভ হয়েছে")}
+          onClick={() => send("note", {}, "সেভ হয়েছে")}
           disabled={!!busy}
           className={`${btn} border-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50`}
         >
           {busy === "note" && <Loader2 className="h-4 w-4 animate-spin" />}
-          শুধু নোট সেভ করুন
+          শুধু ইমেইল ও নোট সেভ করুন
         </button>
       </div>
     </div>
