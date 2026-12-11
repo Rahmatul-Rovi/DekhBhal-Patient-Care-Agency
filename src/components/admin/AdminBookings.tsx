@@ -12,6 +12,7 @@ import {
   Loader2,
   LogOut,
   MessageSquarePlus,
+  UserRound,
 } from "lucide-react";
 import { services } from "@/lib/services";
 import { STATUS_LIST, statusInfo, type Status } from "@/lib/status";
@@ -34,6 +35,7 @@ export type BookingRow = {
   status: Status;
   caregiverId: string;
   assignedTo: string;
+  cg: { name: string; phone: string; email: string; photoUrl: string } | null;
   adminNote: string;
   createdAt: string;
 };
@@ -152,6 +154,29 @@ function BookingCard({
           </p>
         </div>
       </div>
+
+      {b.cg && (
+        <div className="mt-4 flex items-center gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-emerald-500">
+            {b.cg.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={b.cg.photoUrl} alt={b.cg.name} className="h-full w-full object-cover" />
+            ) : (
+              <UserRound className="h-7 w-7" />
+            )}
+          </div>
+          <div className="text-sm text-gray-700">
+            <p className="font-bold text-gray-900">নিযুক্ত সেবাকর্মী: {b.cg.name}</p>
+            <p>
+              ফোন:{" "}
+              <a href={`tel:${b.cg.phone}`} className="font-semibold text-emerald-700 hover:underline">
+                {b.cg.phone}
+              </a>
+            </p>
+            {b.cg.email && <p>ইমেইল: {b.cg.email}</p>}
+          </div>
+        </div>
+      )}
 
       <div className="mt-5 grid gap-3 rounded-2xl bg-emerald-50/60 p-4 md:grid-cols-3">
         <div>
