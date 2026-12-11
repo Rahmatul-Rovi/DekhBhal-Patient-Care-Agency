@@ -45,6 +45,8 @@ export default async function BookingDetailPage({
   const items: TimelineItem[] = docs.map((u) => ({
     id: String(u._id),
     kind: u.kind,
+    by: u.createdBy || "",
+    byRole: u.byRole || "admin",
     message: u.message,
     images: (u.images || []).map((p: string) => signedUrl(p, 1000)),
     createdAt: new Date(u.createdAt).toISOString(),
@@ -103,6 +105,13 @@ export default async function BookingDetailPage({
                   )}
                 </div>
                 <p className="text-sm text-gray-600">অভিজ্ঞতা: {cg.experienceYears} বছর</p>
+                <p className="mt-1 text-sm text-gray-700">
+                  ফোন:{" "}
+                  <a href={`tel:${cg.phone}`} className="font-semibold text-emerald-700 hover:underline">
+                    {cg.phone}
+                  </a>
+                </p>
+                {cg.email && <p className="text-sm text-gray-700">ইমেইল: {cg.email}</p>}
                 {stat.count > 0 && (
                   <p className="mt-1 flex items-center gap-2 text-sm text-gray-700">
                     <Stars value={stat.avg} /> {stat.avg} ({stat.count} রিভিউ)
