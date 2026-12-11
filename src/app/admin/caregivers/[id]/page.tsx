@@ -114,6 +114,7 @@ export default async function CaregiverDetailPage({
             status={status}
             active={!!c.active}
             adminNote={c.adminNote || ""}
+            email={c.email || ""}
           />
         </div>
 
