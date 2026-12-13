@@ -12,92 +12,79 @@ import {
 import PremiumButton from "@/components/shared/PremiumButton";
 
 const images = ["/hero/1.jpg", "/hero/2.jpg", "/hero/3.jpg"];
-const INTERVAL = 4000;
+const INTERVAL = 3000;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<boolean[]>(images.map(() => false));
-  const [paused, setPaused] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
 
-  // Detect reduced motion preference
+  // Automatic slider: every 3 seconds
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    setReduceMotion(mq.matches);
-
-    const handleChange = () => setReduceMotion(mq.matches);
-
-    mq.addEventListener("change", handleChange);
-
-    return () => mq.removeEventListener("change", handleChange);
-  }, []);
-
-  // Auto slider
-  useEffect(() => {
-    if (paused || reduceMotion) return;
-
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
     }, INTERVAL);
 
     return () => clearInterval(timer);
-  }, [paused, reduceMotion]);
+  }, []);
 
   // Image error handling
   const markFailed = (i: number) => {
-    setFailed((prev) => prev.map((value, k) => (k === i ? true : value)));
+    setFailed((prev) =>
+      prev.map((value, k) => (k === i ? true : value))
+    );
   };
 
   return (
-    <section
-      className="relative isolate min-h-[560px] overflow-hidden bg-emerald-50 sm:min-h-[620px] lg:min-h-[680px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Background Image Slider */}
+    <section className="relative isolate min-h-[560px] overflow-hidden bg-emerald-50 sm:min-h-[620px] lg:min-h-[680px]">
+
+      {/* Full Image Slider: Right to Left */}
       <div
-        className={`absolute inset-0 flex h-full w-full ${
-          reduceMotion ? "" : "transition-transform duration-1000 ease-in-out"
-        }`}
-        style={{
-          transform: `translateX(-${index * 100}%)`,
-        }}
+        className="absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        {images.map((src, i) => (
-          <div
-            key={src}
-            className="relative h-full w-full shrink-0 overflow-hidden"
-          >
-            {failed[i] ? (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-100 via-green-100 to-emerald-200">
-                <div className="flex flex-col items-center text-emerald-700/70">
-                  <HeartHandshake className="h-24 w-24" />
+        <div
+          className="flex h-full transition-transform duration-[1200ms] ease-in-out"
+          style={{
+            width: `${images.length * 100}%`,
+            transform: `translateX(-${index * (100 / images.length)}%)`,
+          }}
+        >
+          {images.map((src, i) => (
+            <div
+              key={src}
+              className="relative h-full shrink-0"
+              style={{ width: `${100 / images.length}%` }}
+            >
+              {failed[i] ? (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-100 via-green-100 to-emerald-200">
+                  <div className="flex flex-col items-center text-emerald-700/70">
+                    <HeartHandshake className="h-24 w-24" />
 
-                  <p className="mt-3 text-sm font-medium">
-                    ছবি দিন: public/hero/{i + 1}.jpg
-                  </p>
+                    <p className="mt-3 text-sm font-medium">
+                      ছবি দিন: public/hero/{i + 1}.jpg
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={src}
-                alt=""
-                className="h-full w-full object-contain object-center"
-                onError={() => markFailed(i)}
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            )}
-          </div>
-        ))}
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={src}
+                  alt=""
+                  className="h-full w-full object-contain object-right"
+                  onError={() => markFailed(i)}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Left Side Gradient Overlay */}
+      {/* Left Side White Gradient */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-white via-white/95 to-white/20 lg:via-white/90 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-white via-white/95 to-transparent lg:via-white/90"
         style={{
           WebkitMaskImage:
             "linear-gradient(to right, black 0%, black 42%, transparent 100%)",
@@ -116,6 +103,7 @@ export default function Hero() {
       {/* Hero Content */}
       <div className="relative z-10 mx-auto flex min-h-[560px] max-w-7xl items-center px-5 py-16 sm:min-h-[620px] sm:px-8 lg:min-h-[680px] lg:py-20">
         <div className="w-full max-w-2xl">
+
           {/* Trust Badge */}
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-md shadow-emerald-100/50">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
