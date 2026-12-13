@@ -10,14 +10,12 @@ import {
   CalendarDays,
   Save,
   Loader2,
-  LogOut,
   MessageSquarePlus,
   UserRound,
 } from "lucide-react";
 import { services } from "@/lib/services";
 import { STATUS_LIST, statusInfo, type Status } from "@/lib/status";
 import { showError, showToast } from "@/lib/alert";
-import { authClient } from "@/lib/auth-client";
 
 export type BookingRow = {
   bookingId: string;
@@ -237,74 +235,29 @@ function BookingCard({
 export default function AdminBookings({
   bookings,
   caregivers,
+  title,
 }: {
   bookings: BookingRow[];
   caregivers: CaregiverOption[];
+  title: string;
 }) {
-  const router = useRouter();
-  const [filter, setFilter] = useState<Status | "all">("all");
   const [q, setQ] = useState("");
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { all: bookings.length };
-    STATUS_LIST.forEach((s) => (c[s] = bookings.filter((b) => b.status === s).length));
-    return c;
-  }, [bookings]);
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return bookings.filter((b) => {
-      if (filter !== "all" && b.status !== filter) return false;
-      if (!term) return true;
-      return [b.bookingId, b.contactName, b.contactPhone, b.patientName]
+    if (!term) return bookings;
+    return bookings.filter((b) =>
+      [b.bookingId, b.contactName, b.contactPhone, b.patientName]
         .join(" ")
         .toLowerCase()
-        .includes(term);
-    });
-  }, [bookings, filter, q]);
-
-  const logout = async () => {
-    await authClient.signOut();
-    router.push("/");
-    router.refresh();
-  };
+        .includes(term)
+    );
+  }, [bookings, q]);
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">বুকিং ম্যানেজমেন্ট</h1>
-          <p className="mt-1 text-gray-600">সব বুকিং এক জায়গায়</p>
-        </div>
-        <button
-          onClick={logout}
-          className="inline-flex items-center gap-2 rounded-full border-2 border-emerald-200 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 transition hover:border-emerald-500 hover:bg-emerald-50"
-        >
-          <LogOut className="h-4 w-4" /> লগআউট
-        </button>
-      </div>
-
-      <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-6">
-        {[
-          { key: "all", label: "সব বুকিং", cls: "bg-white text-gray-800" },
-          ...STATUS_LIST.map((s) => ({
-            key: s,
-            label: statusInfo[s].label,
-            cls: statusInfo[s].cls,
-          })),
-        ].map((c) => (
-          <button
-            key={c.key}
-            onClick={() => setFilter(c.key as Status | "all")}
-            className={`rounded-2xl border p-4 text-left shadow-sm transition hover:-translate-y-0.5 ${
-              filter === c.key ? "border-emerald-500 ring-4 ring-emerald-100" : "border-emerald-100"
-            } ${c.cls}`}
-          >
-            <p className="text-2xl font-bold">{counts[c.key]}</p>
-            <p className="text-xs font-semibold">{c.label}</p>
-          </button>
-        ))}
-      </div>
+      <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
+      <p className="mt-1 text-gray-600">{bookings.length}টি বুকিং</p>
 
       <div className="relative mt-6">
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
