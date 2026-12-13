@@ -32,6 +32,8 @@ export default async function AdminBookingPage({
   const items: TimelineItem[] = docs.map((u) => ({
     id: String(u._id),
     kind: u.kind,
+        by: u.createdBy || "",
+    byRole: u.byRole || "admin",
     message: u.message,
     images: (u.images || []).map((p: string) => signedUrl(p, 1000)),
     createdAt: new Date(u.createdAt).toISOString(),
