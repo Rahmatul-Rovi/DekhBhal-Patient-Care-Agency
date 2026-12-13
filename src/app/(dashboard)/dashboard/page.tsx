@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, MapPin, Plus, UserRound, Users, ChevronRight } from "lucide-react";
+import { CalendarDays, MapPin, Plus, UserRound, ChevronRight } from "lucide-react";
 import { connectDB } from "@/lib/db";
 import Booking from "@/models/Booking";
 import { getSession } from "@/lib/session";
@@ -10,12 +10,25 @@ import PremiumButton from "@/components/shared/PremiumButton";
 
 export const metadata = { title: "আমার ড্যাশবোর্ড | Dekhbhal | দেখভাল" };
 
-export default async function DashboardPage() {
+const filters: Record<string, { title: string; query: object }> = {
+  active: { title: "চলমান বুকিং", query: { status: { $in: ["pending", "confirmed", "ongoing"] } } },
+  completed: { title: "সম্পন্ন বুকিং", query: { status: "completed" } },
+  cancelled: { title: "বাতিল বুকিং", query: { status: "cancelled" } },
+};
+
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   const session = await getSession();
   if (!session) redirect("/login?next=/dashboard");
 
+  const sp = await searchParams;
+  const f = sp.status ? filters[sp.status] : undefined;
+
   await connectDB();
-  const bookings: any[] = await Booking.find({ user: session.user.id })
+  const bookings: any[] = await Booking.find({ user: session.user.id, ...(f?.query || {}) })
     .sort({ createdAt: -1 })
     .lean();
 
@@ -28,34 +41,31 @@ export default async function DashboardPage() {
     });
 
   return (
-    <main className="min-h-[70vh] bg-gradient-to-br from-emerald-50 via-white to-green-50 py-12">
+    <main className="min-h-[70vh] py-10">
       <div className="mx-auto max-w-4xl px-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">স্বাগতম, {session.user.name}</h1>
-            <p className="mt-1 text-gray-600">{session.user.email}</p>
+            <h1 className="text-3xl font-bold text-gray-900">
+              {f ? f.title : `স্বাগতম, ${session.user.name}`}
+            </h1>
+            <p className="mt-1 text-gray-600">
+              {f ? `${bookings.length}টি বুকিং` : session.user.email}
+            </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <PremiumButton href="/dashboard/patients" variant="outline">
-              <Users className="h-5 w-5" /> আমার রোগীরা
-            </PremiumButton>
-            <PremiumButton href="/book">
-              <Plus className="h-5 w-5" /> নতুন বুকিং
-            </PremiumButton>
-          </div>
+          <PremiumButton href="/book">
+            <Plus className="h-5 w-5" /> নতুন বুকিং
+          </PremiumButton>
         </div>
 
-        <h2 className="mt-10 text-xl font-bold text-emerald-700">আমার বুকিংসমূহ</h2>
-
         {bookings.length === 0 ? (
-          <div className="mt-5 rounded-3xl border border-dashed border-emerald-200 bg-white p-12 text-center text-gray-500">
-            এখনো কোনো বুকিং নেই।{" "}
+          <div className="mt-8 rounded-3xl border border-dashed border-emerald-200 bg-white p-12 text-center text-gray-500">
+            {f ? "এই তালিকায় কোনো বুকিং নেই।" : "এখনো কোনো বুকিং নেই।"}{" "}
             <Link href="/book" className="font-semibold text-emerald-700 underline">
-              প্রথম বুকিং করুন
+              নতুন বুকিং করুন
             </Link>
           </div>
         ) : (
-          <div className="mt-5 space-y-5">
+          <div className="mt-8 space-y-5">
             {bookings.map((b) => {
               const st = statusInfo[b.status as Status];
               const title = services.find((s) => s.key === b.serviceType)?.title || b.serviceType;
