@@ -89,7 +89,9 @@ export async function POST(req: Request) {
       );
     }
 
-    const dup = await Caregiver.exists({ $or: [{ phone: d.phone }, { nid: d.nid }] });
+        const dup = await Caregiver.exists({
+      $or: [{ phone: d.phone }, { nid: d.nid }, { email: d.email }],
+    });
     if (dup) {
       return NextResponse.json(
         { message: "এই ফোন নম্বর বা NID দিয়ে আগেই আবেদন করা হয়েছে" },
