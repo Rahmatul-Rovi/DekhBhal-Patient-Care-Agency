@@ -6,7 +6,7 @@ import Booking from "@/models/Booking";
 import Caregiver from "@/models/Caregiver";
 import { getSession } from "@/lib/session";
 import { signedUrl } from "@/lib/cloudinary";
-import AdminNav from "@/components/admin/AdminNav";
+import { STATUS_LIST, statusInfo, type Status } from "@/lib/status";
 import AdminBookings, {
   type BookingRow,
   type CaregiverOption,
@@ -14,7 +14,11 @@ import AdminBookings, {
 
 export const metadata = { title: "Admin | Dekhbhal | দেখভাল" };
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   const session = await getSession();
   if (!session) redirect("/login?next=/admin");
 
@@ -33,8 +37,14 @@ export default async function AdminPage() {
     );
   }
 
+  const sp = await searchParams;
+  const status = STATUS_LIST.includes(sp.status as Status) ? (sp.status as Status) : null;
+
   await connectDB();
-  const docs: any[] = await Booking.find().sort({ createdAt: -1 }).limit(500).lean();
+  const docs: any[] = await Booking.find(status ? { status } : {})
+    .sort({ createdAt: -1 })
+    .limit(500)
+    .lean();
   const cgDocs: any[] = await Caregiver.find({ verified: true, active: true })
     .sort({ name: 1 })
     .lean();
@@ -86,11 +96,12 @@ export default async function AdminPage() {
     experienceYears: c.experienceYears || 0,
   }));
 
+  const title = status ? `${statusInfo[status].label} বুকিং` : "সব বুকিং";
+
   return (
-    <main className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-green-50 py-10">
-      <div className="mx-auto max-w-6xl px-5">
-        <AdminNav />
-        <AdminBookings bookings={bookings} caregivers={caregivers} />
+    <main className="min-h-screen py-10">
+      <div className="mx-auto max-w-5xl px-5">
+        <AdminBookings bookings={bookings} caregivers={caregivers} title={title} />
       </div>
     </main>
   );
