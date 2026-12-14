@@ -26,7 +26,7 @@ export default function Marquee() {
         </p>
       </div>
 
-       <div className="mt-6 space-y-4">
+      <div className="mt-6 space-y-4">
         {/* সেবা */}
         <Row>
           {services.map((s) => (
@@ -39,3 +39,20 @@ export default function Marquee() {
             </span>
           ))}
         </Row>
+
+        {/* ঢাকার এলাকা */}
+        <Row slow>
+          {areas.map((a) => (
+            <span
+              key={a}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-emerald-600/10 px-4 py-2 text-sm font-medium text-gray-700"
+            >
+              <MapPin className="h-4 w-4 text-emerald-600" />
+              {a}
+            </span>
+          ))}
+        </Row>
+      </div>
+    </section>
+  );
+}
