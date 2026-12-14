@@ -53,7 +53,7 @@ export default function Marquee() {
             <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
           </span>
 
-          <span className="text-xs font-bold tracking-wide text-emerald-700 sm:text-sm">
+          <span className="text-xl font-bold tracking-wide text-emerald-700 sm:text-sm">
             আমাদের সেবা ও কভারেজ
           </span>
 
@@ -67,7 +67,7 @@ export default function Marquee() {
           </span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+        <p className="mx-auto mt-5 max-w-2xl text-xl leading-7 text-slate-500 sm:text-base">
           আধুনিক ও নির্ভরযোগ্য সেবার মাধ্যমে আমরা পৌঁছে যাচ্ছি
           ঢাকার বিভিন্ন এলাকায়। আপনার প্রয়োজনেই আমাদের সেবা।
         </p>
@@ -87,7 +87,7 @@ export default function Marquee() {
         <div>
           <div className="mb-4 flex items-center justify-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-xl font-bold uppercase tracking-[0.2em] text-emerald-700">
               Our Services
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function Marquee() {
         <div>
           <div className="mb-4 flex items-center justify-center gap-2">
             <MapPin className="h-3.5 w-3.5 text-emerald-600" />
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-xl font-bold uppercase tracking-[0.2em] text-emerald-700">
               Coverage Areas
             </p>
           </div>
@@ -148,7 +148,7 @@ export default function Marquee() {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
           </span>
 
-          <span className="text-xs font-medium text-slate-500 sm:text-sm">
+          <span className="text-xl font-medium text-slate-500 sm:text-sm">
             আপনার এলাকায় সেবা পেতে আমাদের সাথে যোগাযোগ করুন
           </span>
         </div>
