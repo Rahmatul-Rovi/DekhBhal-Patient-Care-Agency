@@ -6,11 +6,13 @@ import Expat from "@/components/home/Expat";
 import Team from "@/components/home/Team";
 import Faq from "@/components/home/Faq";
 import Cta from "@/components/home/Cta";
+import Marquee from "@/components/home/Marquee";
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <Marquee/>
       <Services />
       <HowItWorks />
       <WhyUs />
