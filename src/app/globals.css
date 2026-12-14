@@ -49,27 +49,43 @@ section[id] {
   animation: floaty 5s ease-in-out infinite;
 }
 
-/* ===== Marquee (ডান থেকে বামে) ===== */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-left 40s linear infinite;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
 }
-.marquee-track.slow { animation-duration: 60s; }
 
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track.slow {
+  animation-duration: 45s;
+}
 
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+.marquee-track.reverse {
+  animation-name: marquee-reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track {
+    animation: none;
+  }
 }
+
