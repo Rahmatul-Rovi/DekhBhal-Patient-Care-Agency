@@ -48,3 +48,28 @@ section[id] {
 .animate-floaty {
   animation: floaty 5s ease-in-out infinite;
 }
+
+/* ===== Marquee (ডান থেকে বামে) ===== */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 40s linear infinite;
+}
+.marquee-track.slow { animation-duration: 60s; }
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
