@@ -1,10 +1,20 @@
 import { MapPin } from "lucide-react";
 import { services, dhakaAreas } from "@/lib/services";
 
-function Row({ children, slow = false }: { children: React.ReactNode; slow?: boolean }) {
+function Row({
+  children,
+  slow = false,
+  reverse = false,
+}: {
+  children: React.ReactNode;
+  slow?: boolean;
+  reverse?: boolean;
+}) {
   return (
     <div className="marquee">
-      <div className={`marquee-track ${slow ? "slow" : ""}`}>
+      <div
+        className={`marquee-track ${slow ? "slow" : ""} ${reverse ? "reverse" : ""}`}
+      >
         {/* একই জিনিস দুইবার, যাতে লুপ মসৃণ হয় */}
         <div className="flex shrink-0 items-center gap-4 pr-4">{children}</div>
         <div className="flex shrink-0 items-center gap-4 pr-4" aria-hidden="true">
@@ -27,7 +37,7 @@ export default function Marquee() {
       </div>
 
       <div className="mt-6 space-y-4">
-        {/* সেবা */}
+        {/* সেবা: ডান থেকে বামে */}
         <Row>
           {services.map((s) => (
             <span
@@ -40,8 +50,8 @@ export default function Marquee() {
           ))}
         </Row>
 
-        {/* ঢাকার এলাকা */}
-        <Row slow>
+        {/* ঢাকার এলাকা: বাম থেকে ডানে */}
+        <Row slow reverse>
           {areas.map((a) => (
             <span
               key={a}
