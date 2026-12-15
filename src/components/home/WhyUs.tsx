@@ -1,3 +1,4 @@
+
 import {
   ShieldCheck,
   Camera,
@@ -49,15 +50,12 @@ const items = [
 ];
 
 const colorStyles: Record<string, string> = {
-  emerald:
-    "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-200 group-hover:text-emerald-700",
-  blue: "bg-blue-100 text-blue-600 group-hover:bg-blue-200 group-hover:text-blue-700",
-  violet:
-    "bg-violet-100 text-violet-600 group-hover:bg-violet-200 group-hover:text-violet-700",
-  amber:
-    "bg-amber-100 text-amber-600 group-hover:bg-amber-200 group-hover:text-amber-700",
-  cyan: "bg-cyan-100 text-cyan-600 group-hover:bg-cyan-200 group-hover:text-cyan-700",
-  rose: "bg-rose-100 text-rose-600 group-hover:bg-rose-200 group-hover:text-rose-700",
+  emerald: "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-200",
+  blue: "bg-blue-100 text-blue-600 group-hover:bg-blue-200",
+  violet: "bg-violet-100 text-violet-600 group-hover:bg-violet-200",
+  amber: "bg-amber-100 text-amber-600 group-hover:bg-amber-200",
+  cyan: "bg-cyan-100 text-cyan-600 group-hover:bg-cyan-200",
+  rose: "bg-rose-100 text-rose-600 group-hover:bg-rose-200",
 };
 
 function FeatureCard({ item }: { item: (typeof items)[number] }) {
@@ -89,6 +87,32 @@ function FeatureCard({ item }: { item: (typeof items)[number] }) {
   );
 }
 
+function MarqueeRow({
+  data,
+  direction,
+}: {
+  data: typeof items;
+  direction: "left" | "right";
+}) {
+  return (
+    <div className="why-marquee overflow-hidden">
+      <div
+        className={`why-marquee-track ${
+          direction === "left" ? "why-move-left" : "why-move-right"
+        }`}
+      >
+        {[1, 2, 3].map((group) => (
+          <div className="why-marquee-group" key={group}>
+            {data.map((item) => (
+              <FeatureCard key={`${group}-${item.title}`} item={item} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function WhyUs() {
   const firstRow = items.slice(0, 3);
   const secondRow = items.slice(3, 6);
@@ -98,12 +122,12 @@ export default function WhyUs() {
       id="why"
       className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white py-20 md:py-24"
     >
-      {/* Background decoration */}
+      {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-100/40 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-green-100/40 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5">
-        {/* Section Header */}
+        {/* Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm">
             <Heart className="h-4 w-4 fill-emerald-500 text-emerald-500" />
@@ -124,36 +148,13 @@ export default function WhyUs() {
           </p>
         </div>
 
-        {/* Moving Cards */}
+        {/* Marquee Cards */}
         <div className="mt-14 space-y-6">
-          {/* First row: Right to Left */}
-          <div className="why-marquee overflow-hidden">
-            <div className="why-track why-track-left flex w-max gap-5 py-3">
-              {[...firstRow, ...firstRow, ...firstRow].map((item, index) => (
-                <FeatureCard
-                  key={`${item.title}-${index}`}
-                  item={item}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Second row: Left to Right */}
-          <div className="why-marquee overflow-hidden">
-            <div className="why-track why-track-right flex w-max gap-5 py-3">
-              {[...secondRow, ...secondRow, ...secondRow].map(
-                (item, index) => (
-                  <FeatureCard
-                    key={`${item.title}-${index}`}
-                    item={item}
-                  />
-                )
-              )}
-            </div>
-          </div>
+          <MarqueeRow data={firstRow} direction="left" />
+          <MarqueeRow data={secondRow} direction="right" />
         </div>
 
-        {/* Bottom trust message */}
+        {/* Trust Message */}
         <div className="mt-12 flex justify-center">
           <div className="inline-flex items-center gap-3 rounded-full border border-emerald-100 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-sm">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
@@ -166,55 +167,6 @@ export default function WhyUs() {
           </div>
         </div>
       </div>
-
-      {/* Marquee Animation */}
-      <style jsx>{`
-        .why-marquee {
-          width: 100%;
-        }
-
-        .why-track {
-          animation-duration: 35s;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-        }
-
-        .why-track-left {
-          animation-name: moveLeft;
-        }
-
-        .why-track-right {
-          animation-name: moveRight;
-        }
-
-        .why-marquee:hover .why-track {
-          animation-play-state: paused;
-        }
-
-        @keyframes moveLeft {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-33.333333%);
-          }
-        }
-
-        @keyframes moveRight {
-          from {
-            transform: translateX(-33.333333%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .why-track {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }
