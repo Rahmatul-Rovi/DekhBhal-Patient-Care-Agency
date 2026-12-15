@@ -65,7 +65,6 @@ export default function Services() {
 
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 shadow-sm shadow-emerald-900/5">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100">
               <HeartPulse className="h-4 w-4 text-emerald-600" />
@@ -101,56 +100,54 @@ export default function Services() {
 
         {/* Services Grid */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
           {services.map((s) => (
             <div
               key={s.number}
-              className="group relative overflow-hidden rounded-3xl border border-emerald-100/80 bg-white p-6 shadow-[0_4px_24px_rgba(16,185,129,0.04)] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_20px_50px_rgba(16,185,129,0.12)] sm:p-7"
+              className="group relative overflow-hidden rounded-3xl border border-emerald-100/80 bg-white p-6 shadow-[0_4px_24px_rgba(16,185,129,0.04)] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-300 hover:bg-emerald-50/70 hover:shadow-[0_20px_50px_rgba(16,185,129,0.12)] sm:p-7"
             >
               {/* Top Accent */}
               <div className="absolute left-0 top-0 h-1 w-0 bg-gradient-to-r from-emerald-400 to-green-600 transition-all duration-500 group-hover:w-full" />
 
               {/* Card Number */}
-              <div className="absolute right-6 top-6 text-4xl font-black text-emerald-50 transition-all duration-300 group-hover:text-emerald-100/80">
+              <div className="absolute right-6 top-6 text-4xl font-black text-emerald-50 transition-all duration-300 group-hover:text-emerald-200/80">
                 {s.number}
               </div>
 
               {/* Icon */}
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-green-100 text-emerald-600 transition-all duration-500 group-hover:rotate-3 group-hover:scale-110 group-hover:from-emerald-500 group-hover:to-green-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-emerald-500/25">
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-green-100 text-emerald-600 transition-all duration-500 group-hover:rotate-3 group-hover:scale-110 group-hover:from-emerald-200 group-hover:to-green-300 group-hover:text-emerald-800 group-hover:shadow-lg group-hover:shadow-emerald-500/15">
                 <s.icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
               </div>
 
               {/* Content */}
-              <h3 className="relative mt-6 text-lg font-extrabold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-emerald-700 sm:text-xl">
+              <h3 className="relative mt-6 text-lg font-extrabold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-emerald-800 sm:text-xl">
                 {s.title}
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-[15px]">
+              <p className="mt-3 text-sm leading-7 text-slate-500 transition-colors duration-300 group-hover:text-slate-600 sm:text-[15px]">
                 {s.desc}
               </p>
 
               {/* Bottom Indicator */}
-              <div className="mt-6 flex items-center justify-between border-t border-emerald-50 pt-5">
+              <div className="mt-6 flex items-center justify-between border-t border-emerald-100/70 pt-5 transition-colors duration-300 group-hover:border-emerald-200">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-emerald-500" />
 
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-slate-500 transition-colors duration-300 group-hover:text-emerald-700">
                     আন্তরিক ও নির্ভরযোগ্য সেবা
                   </span>
                 </div>
 
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-emerald-500 group-hover:text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-emerald-500 group-hover:text-white group-hover:shadow-md group-hover:shadow-emerald-500/20">
                   <ArrowUpRight className="h-4 w-4" />
                 </div>
               </div>
             </div>
           ))}
-
         </div>
 
         {/* Bottom CTA */}
         <div className="mt-14 flex justify-center">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-5 py-4 shadow-sm transition-all duration-300 hover:border-emerald-300 hover:shadow-md sm:px-7">
+          <div className="inline-flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-5 py-4 shadow-sm transition-all duration-300 hover:border-emerald-300 hover:bg-emerald-50/70 hover:shadow-md sm:px-7">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white">
               <HeartPulse className="h-5 w-5" />
             </div>
