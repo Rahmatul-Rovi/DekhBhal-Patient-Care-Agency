@@ -48,56 +48,6 @@ const items = [
   },
 ];
 
-import {
-  ShieldCheck,
-  Camera,
-  Clock,
-  Wallet,
-  Users,
-  FileText,
-  Heart,
-  ArrowRight,
-} from "lucide-react";
-
-const items = [
-  {
-    icon: ShieldCheck,
-    title: "যাচাইকৃত সেবাকর্মী",
-    desc: "NID, ছবি ও রেফারেন্স যাচাই করেই কাউকে কাজে নেওয়া হয়।",
-    color: "emerald",
-  },
-  {
-    icon: Camera,
-    title: "রিয়েল-টাইম আপডেট",
-    desc: "সেবার প্রতিটি ধাপের খবর ও ছবি পরিবার সরাসরি দেখতে পায়।",
-    color: "blue",
-  },
-  {
-    icon: FileText,
-    title: "রিপোর্ট ও প্রেসক্রিপশন",
-    desc: "ডাক্তারের প্রেসক্রিপশন ও টেস্ট রিপোর্ট অনলাইনে সংরক্ষিত থাকে।",
-    color: "violet",
-  },
-  {
-    icon: Clock,
-    title: "২৪/৭ সহায়তা",
-    desc: "দিন বা রাত, জরুরি প্রয়োজনে আমরা যোগাযোগের জন্য প্রস্তুত।",
-    color: "amber",
-  },
-  {
-    icon: Wallet,
-    title: "স্বচ্ছ খরচ",
-    desc: "আগে থেকেই খরচ জানানো হয়, লুকানো কোনো চার্জ নেই।",
-    color: "cyan",
-  },
-  {
-    icon: Users,
-    title: "পরিবারের মতো যত্ন",
-    desc: "রোগীকে আপন মানুষের মতো সম্মান ও ভালোবাসা দিয়ে দেখা হয়।",
-    color: "rose",
-  },
-];
-
 const colorStyles: Record<string, string> = {
   emerald:
     "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-200 group-hover:text-emerald-700",
@@ -130,7 +80,7 @@ function FeatureCard({ item }: { item: (typeof items)[number] }) {
           {item.desc}
         </p>
 
- <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+        <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
           <span>বিশ্বাস ও যত্ন</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </div>
@@ -167,3 +117,104 @@ export default function WhyUs() {
             </span>{" "}
             বিশ্বাস করবেন?
           </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
+            আপনার প্রিয়জনের যত্নে বিশ্বাস, নিরাপত্তা ও ভালোবাসা —
+            প্রতিটি মুহূর্তে আমরা আছি আপনার পাশে।
+          </p>
+        </div>
+
+        {/* Moving Cards */}
+        <div className="mt-14 space-y-6">
+          {/* First row: Right to Left */}
+          <div className="why-marquee overflow-hidden">
+            <div className="why-track why-track-left flex w-max gap-5 py-3">
+              {[...firstRow, ...firstRow, ...firstRow].map((item, index) => (
+                <FeatureCard
+                  key={`${item.title}-${index}`}
+                  item={item}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Second row: Left to Right */}
+          <div className="why-marquee overflow-hidden">
+            <div className="why-track why-track-right flex w-max gap-5 py-3">
+              {[...secondRow, ...secondRow, ...secondRow].map(
+                (item, index) => (
+                  <FeatureCard
+                    key={`${item.title}-${index}`}
+                    item={item}
+                  />
+                )
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom trust message */}
+        <div className="mt-12 flex justify-center">
+          <div className="inline-flex items-center gap-3 rounded-full border border-emerald-100 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
+              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+            </div>
+
+            <p className="text-xs font-medium text-gray-700 sm:text-sm">
+              নিরাপদ সেবা, স্বচ্ছতা এবং পরিবারের মতো যত্ন
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Marquee Animation */}
+      <style jsx>{`
+        .why-marquee {
+          width: 100%;
+        }
+
+        .why-track {
+          animation-duration: 35s;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+
+        .why-track-left {
+          animation-name: moveLeft;
+        }
+
+        .why-track-right {
+          animation-name: moveRight;
+        }
+
+        .why-marquee:hover .why-track {
+          animation-play-state: paused;
+        }
+
+        @keyframes moveLeft {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-33.333333%);
+          }
+        }
+
+        @keyframes moveRight {
+          from {
+            transform: translateX(-33.333333%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .why-track {
+            animation: none;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
