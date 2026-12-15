@@ -129,3 +129,41 @@ function FeatureCard({ item }: { item: (typeof items)[number] }) {
         <p className="mt-2 text-sm leading-7 text-gray-600">
           {item.desc}
         </p>
+
+ <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-600 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+          <span>বিশ্বাস ও যত্ন</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function WhyUs() {
+  const firstRow = items.slice(0, 3);
+  const secondRow = items.slice(3, 6);
+
+  return (
+    <section
+      id="why"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white py-20 md:py-24"
+    >
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-100/40 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-green-100/40 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-5">
+        {/* Section Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm">
+            <Heart className="h-4 w-4 fill-emerald-500 text-emerald-500" />
+            কেন দেখভাল
+          </span>
+
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+            কেন{" "}
+            <span className="bg-gradient-to-r from-emerald-600 to-green-500 bg-clip-text text-transparent">
+              দেখভালকে
+            </span>{" "}
+            বিশ্বাস করবেন?
+          </h2>
