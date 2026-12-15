@@ -1,3 +1,4 @@
+
 import {
   ClipboardList,
   UserCheck,
@@ -98,3 +99,56 @@ export default function HowItWorks() {
               <span className="absolute right-5 top-5 text-4xl font-black text-emerald-50 transition-colors duration-300 group-hover:text-emerald-100/80">
                 0{i + 1}
               </span>
+
+              {/* Icon */}
+              <div className="relative mx-auto mt-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-green-100 text-emerald-600 transition-all duration-500 group-hover:rotate-3 group-hover:scale-110 group-hover:from-emerald-200 group-hover:to-green-300 group-hover:text-emerald-800 group-hover:shadow-lg group-hover:shadow-emerald-500/15">
+                <s.icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+              </div>
+
+              {/* Title */}
+              <h3 className="relative mt-6 text-lg font-extrabold text-slate-800 transition-colors duration-300 group-hover:text-emerald-800">
+                {s.title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-3 text-sm leading-7 text-slate-500 transition-colors duration-300 group-hover:text-slate-600">
+                {s.desc}
+              </p>
+
+              {/* Bottom Indicator */}
+              <div className="mt-6 flex items-center justify-center gap-2 border-t border-emerald-50 pt-5 transition-colors duration-300 group-hover:border-emerald-200">
+                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+
+                <span className="text-xs font-semibold text-emerald-700">
+                  সহজ ও নির্ভরযোগ্য
+                </span>
+
+                <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Message */}
+        <div className="mt-14 flex justify-center">
+          <div className="inline-flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white/90 px-5 py-4 shadow-sm transition-all duration-300 hover:border-emerald-300 hover:bg-emerald-50/70 hover:shadow-md sm:px-7">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white">
+              <HeartPulse className="h-5 w-5" />
+            </div>
+
+            <div className="text-left">
+              <p className="text-sm font-bold text-slate-800">
+                আপনার যত্ন, আমাদের অঙ্গীকার
+              </p>
+
+              <p className="mt-1 text-xs leading-5 text-slate-500">
+                প্রতিটি ধাপে আন্তরিকতা ও নির্ভরযোগ্য সেবা।
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
