@@ -50,26 +50,32 @@ const items = [
 ];
 
 const colorStyles: Record<string, string> = {
-  emerald: "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-200",
-  blue: "bg-blue-100 text-blue-600 group-hover:bg-blue-200",
-  violet: "bg-violet-100 text-violet-600 group-hover:bg-violet-200",
-  amber: "bg-amber-100 text-amber-600 group-hover:bg-amber-200",
-  cyan: "bg-cyan-100 text-cyan-600 group-hover:bg-cyan-200",
-  rose: "bg-rose-100 text-rose-600 group-hover:bg-rose-200",
+  emerald:
+    "bg-emerald-100 text-emerald-600 group-hover:bg-emerald-200 group-hover:text-emerald-700",
+  blue:
+    "bg-blue-100 text-blue-600 group-hover:bg-blue-200 group-hover:text-blue-700",
+  violet:
+    "bg-violet-100 text-violet-600 group-hover:bg-violet-200 group-hover:text-violet-700",
+  amber:
+    "bg-amber-100 text-amber-600 group-hover:bg-amber-200 group-hover:text-amber-700",
+  cyan:
+    "bg-cyan-100 text-cyan-600 group-hover:bg-cyan-200 group-hover:text-cyan-700",
+  rose:
+    "bg-rose-100 text-rose-600 group-hover:bg-rose-200 group-hover:text-rose-700",
 };
 
 function FeatureCard({ item }: { item: (typeof items)[number] }) {
   const Icon = item.icon;
 
   return (
-    <div className="why-card group flex w-[300px] shrink-0 items-start gap-4 rounded-2xl border border-emerald-100/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:bg-emerald-50/80 hover:shadow-xl hover:shadow-emerald-100/60 sm:w-[360px] sm:p-6">
+    <div className="group flex w-[300px] shrink-0 items-start gap-4 rounded-2xl border border-emerald-100/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:bg-emerald-50/80 hover:shadow-xl hover:shadow-emerald-100/60 sm:w-[360px] sm:p-6">
       <div
         className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-110 ${colorStyles[item.color]}`}
       >
         <Icon className="h-7 w-7" strokeWidth={1.8} />
       </div>
 
-      <div>
+      <div className="min-w-0">
         <h3 className="text-base font-bold text-gray-900 transition-colors duration-300 group-hover:text-emerald-700 sm:text-lg">
           {item.title}
         </h3>
@@ -95,7 +101,7 @@ function MarqueeRow({
   direction: "left" | "right";
 }) {
   return (
-    <div className="why-marquee overflow-hidden">
+    <div className="why-marquee">
       <div
         className={`why-marquee-track ${
           direction === "left" ? "why-move-left" : "why-move-right"
@@ -104,7 +110,10 @@ function MarqueeRow({
         {[1, 2, 3].map((group) => (
           <div className="why-marquee-group" key={group}>
             {data.map((item) => (
-              <FeatureCard key={`${group}-${item.title}`} item={item} />
+              <FeatureCard
+                key={`${group}-${item.title}`}
+                item={item}
+              />
             ))}
           </div>
         ))}
@@ -124,10 +133,11 @@ export default function WhyUs() {
     >
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-emerald-100/40 blur-3xl" />
+
       <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-green-100/40 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5">
-        {/* Heading */}
+        {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm">
             <Heart className="h-4 w-4 fill-emerald-500 text-emerald-500" />
@@ -148,13 +158,14 @@ export default function WhyUs() {
           </p>
         </div>
 
-        {/* Marquee Cards */}
+        {/* Moving Feature Cards */}
         <div className="mt-14 space-y-6">
           <MarqueeRow data={firstRow} direction="left" />
+
           <MarqueeRow data={secondRow} direction="right" />
         </div>
 
-        {/* Trust Message */}
+        {/* Bottom Trust Message */}
         <div className="mt-12 flex justify-center">
           <div className="inline-flex items-center gap-3 rounded-full border border-emerald-100 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-sm">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
