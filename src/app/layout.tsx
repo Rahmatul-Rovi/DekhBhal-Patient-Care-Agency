@@ -13,9 +13,11 @@ const bangla = Hind_Siliguri({
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Dekhbhal | দেখভাল",
-  description:
-    "আপনার অনুপস্থিতিতে, আপনার মতো যত্নে। রোগীর ডাক্তার ভিজিট, টেস্ট, হাসপাতাল ভর্তি ও সেবা।",
+  title: {
+    default: "দেখভাল | DEKHBHAL",
+    template: "%s | দেখভাল",
+  },
+  description: "বিশ্বস্ত রোগী ও বয়স্ক সেবাকর্মী এবং কেয়ার প্ল্যাটফর্ম",
 };
 
 export default function RootLayout({
