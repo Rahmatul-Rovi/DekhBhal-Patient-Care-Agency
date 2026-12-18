@@ -77,3 +77,62 @@ export default function Expat() {
               <div className="absolute flex h-56 w-56 items-center justify-center rounded-full border border-dashed border-white/20 animate-[spin_30s_linear_infinite] sm:h-64 sm:w-64">
                 <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-lime-300 shadow-[0_0_15px_rgba(190,242,100,0.8)]" />
               </div>
+
+               <div className="absolute h-48 w-48 rounded-full border border-white/10 sm:h-56 sm:w-56" />
+
+              {/* Center Icon */}
+              <div className="relative flex h-32 w-32 items-center justify-center rounded-[2.2rem] border border-white/25 bg-white/15 shadow-2xl backdrop-blur-xl transition-transform duration-500 hover:scale-105 sm:h-36 sm:w-36">
+                <Globe
+                  className="h-16 w-16 text-white"
+                  strokeWidth={1.3}
+                />
+
+                <div className="absolute -bottom-4 -right-5 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-emerald-600 bg-white text-emerald-600 shadow-xl">
+                  <HeartHandshake className="h-7 w-7" />
+                </div>
+              </div>
+
+              {/* Main Text */}
+              <div className="mt-10 text-center">
+                <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  দূরত্ব শুধুই ভৌগোলিক
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-emerald-50/85">
+                  আপনি যেখানেই থাকুন,
+                  <br />
+                  প্রিয়জনের যত্নে আমরা আছি পাশে।
+                </p>
+              </div>
+            </div>
+
+            {/* Bottom Stats */}
+            <div className="relative z-10 grid grid-cols-2 gap-3 border-t border-white/15 pt-6">
+              <div className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md">
+                <div className="flex items-center gap-2">
+                  <Clock3 className="h-4 w-4 text-lime-200" />
+                  <span className="text-xs font-medium text-emerald-50/80">
+                    সেবা সময়
+                  </span>
+                </div>
+                <p className="mt-2 text-xl font-bold">২৪/৭</p>
+                <p className="mt-1 text-[11px] text-emerald-50/70">
+                  সবসময় পাশে
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-lime-200" />
+                  <span className="text-xs font-medium text-emerald-50/80">
+                    সেবার মান
+                  </span>
+                </div>
+                <p className="mt-2 text-xl font-bold">বিশ্বস্ত</p>
+                <p className="mt-1 text-[11px] text-emerald-50/70">
+                  যত্নে নিশ্চয়তা
+                </p>
+              </div>
+            </div>
+
+          </div>
