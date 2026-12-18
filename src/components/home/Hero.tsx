@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -11,12 +10,14 @@ import {
 } from "lucide-react";
 import PremiumButton from "@/components/shared/PremiumButton";
 
-const images = ["/hero/1.jpg", "/hero/2.jpg", "/hero/3.jpg"];
+const images = [ "/hero/2.jpg", "/hero/1.jpg",  "/hero/5.jpg", "/hero/3.jpg", "/hero/4.jpg", ];
 const INTERVAL = 3000;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [failed, setFailed] = useState<boolean[]>(images.map(() => false));
+  const [failed, setFailed] = useState<boolean[]>(
+    images.map(() => false)
+  );
 
   // Automatic slider: every 3 seconds
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative isolate min-h-[560px] overflow-hidden bg-emerald-50 sm:min-h-[620px] lg:min-h-[680px]">
+    <section className="relative isolate min-h-[560px] overflow-hidden bg-[#E8F7F0] sm:min-h-[620px] lg:min-h-[680px]">
 
       {/* Full Image Slider: Right to Left */}
       <div
@@ -56,7 +57,7 @@ export default function Hero() {
               style={{ width: `${100 / images.length}%` }}
             >
               {failed[i] ? (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-100 via-green-100 to-emerald-200">
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#E8F7F0] via-emerald-100 to-teal-100">
                   <div className="flex flex-col items-center text-emerald-700/70">
                     <HeartHandshake className="h-24 w-24" />
 
@@ -82,9 +83,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Left Side White Gradient */}
+      {/* Left Side Soft Mint Gradient */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-white via-white/95 to-transparent lg:via-white/90"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#E8F7F0] via-[#E8F7F0]/95 to-transparent lg:via-[#E8F7F0]/90"
         style={{
           WebkitMaskImage:
             "linear-gradient(to right, black 0%, black 42%, transparent 100%)",
@@ -94,9 +95,9 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Mobile Overlay */}
+      {/* Mobile Mint Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-white/45 lg:hidden"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#E8F7F0]/65 lg:hidden"
         aria-hidden="true"
       />
 
@@ -105,7 +106,7 @@ export default function Hero() {
         <div className="w-full max-w-2xl">
 
           {/* Trust Badge */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-md shadow-emerald-100/50">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white/90 px-4 py-2 text-sm font-semibold text-emerald-700 shadow-md shadow-emerald-100/50 backdrop-blur-sm">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             যাচাইকৃত ও বিশ্বস্ত সেবাকর্মী
           </span>
@@ -113,7 +114,7 @@ export default function Hero() {
           {/* Heading */}
           <h1 className="mt-6 text-3xl font-extrabold leading-[1.25] tracking-tight text-gray-900 sm:text-4xl lg:text-5xl xl:text-[56px]">
             আপনি ব্যস্ত থাকুন,
-            <span className="mt-2 block bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
+            <span className="mt-2 block bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
               রোগীর যত্ন আমরা নেব
             </span>
           </h1>
