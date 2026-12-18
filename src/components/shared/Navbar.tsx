@@ -52,18 +52,29 @@ export default function Navbar() {
   };
 
   // সেবাকর্মী কিনা ও নতুন নোটিফিকেশন কতগুলো (পেজ বদলালে নতুন করে দেখে)
-  useEffect(() => {
+    useEffect(() => {
     if (!user) {
       setCg({ isCaregiver: false, unread: 0 });
       return;
     }
     let alive = true;
-    fetch("/api/caregiver/me")
-      .then((r) => r.json())
-      .then((j) => alive && setCg({ isCaregiver: !!j.isCaregiver, unread: j.unread || 0 }))
-      .catch(() => {});
+
+    const load = () =>
+      fetch("/api/caregiver/me", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((j) => alive && setCg({ isCaregiver: !!j.isCaregiver, unread: j.unread || 0 }))
+        .catch(() => {});
+
+    load();
+    // নোটিফিকেশন পড়লে সাথে সাথে নতুন করে আনবে
+    window.addEventListener("cg-notif-changed", load);
+    // প্রতি ১ মিনিটে নতুন নোটিফিকেশন চেক
+    const timer = setInterval(load, 60000);
+
     return () => {
       alive = false;
+      window.removeEventListener("cg-notif-changed", load);
+      clearInterval(timer);
     };
   }, [user?.id, pathname]);
 
