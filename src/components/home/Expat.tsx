@@ -179,3 +179,55 @@ export default function Expat() {
             <Globe className="h-4 w-4" />
             প্রবাসীদের জন্য বিশেষ সেবা
           </div>
+
+             {/* Heading */}
+          <h2 className="mt-6 text-3xl font-extrabold leading-[1.3] tracking-tight text-gray-900 sm:text-4xl lg:text-[42px]">
+            আপনি বিদেশে,
+            <br />
+            বাবা-মা দেশে?
+            <span className="mt-2 block bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+              চিন্তা আমাদের হাতে ছেড়ে দিন।
+            </span>
+          </h2>
+
+          {/* Description */}
+          <p className="mt-6 max-w-xl text-base leading-8 text-gray-600 sm:text-lg">
+            প্রবাসে থেকেও প্রিয়জনের স্বাস্থ্যসেবা নিশ্চিত করুন। আপনার হয়ে
+            আমরা ডাক্তার দেখানো, টেস্ট করানো এবং হাসপাতালের প্রয়োজনীয়
+            কাজগুলোতে পাশে থাকব। দূরত্ব যেন কখনো যত্নের বাধা না হয়।
+          </p>
+
+          {/* Features */}
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {points.map((point, index) => {
+              const Icon = point.icon;
+
+              return (
+                <div
+                  key={point.title}
+                  className="group flex gap-3 rounded-2xl border border-emerald-100/80 bg-white/80 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-[0_12px_30px_-15px_rgba(5,150,105,0.3)]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition-all duration-300 group-hover:bg-emerald-600 group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold leading-6 text-gray-900">
+                      {point.title}
+                    </h3>
+
+                    <p className="mt-1 text-xs leading-5 text-gray-500">
+                      {point.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* CTA */}
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <PremiumButton href="/book">
+              প্রবাসী প্যাকেজ জানুন
+              <ArrowUpRight className="h-5 w-5" />
+            </PremiumButton>
