@@ -136,3 +136,46 @@ export default function Expat() {
             </div>
 
           </div>
+
+           {/* Floating Video Call Card */}
+          <div className="absolute -left-2 top-16 z-20 flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white/95 p-3.5 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:-left-8 sm:top-20 sm:p-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <Video className="h-5 w-5" />
+            </div>
+
+            <div>
+              <p className="text-[10px] font-medium text-gray-500 sm:text-xs">
+                সরাসরি যুক্ত থাকুন
+              </p>
+              <p className="mt-0.5 text-xs font-bold text-gray-900 sm:text-sm">
+                লাইভ ভিডিও কল
+              </p>
+            </div>
+          </div>
+
+          {/* Floating Care Card */}
+          <div className="absolute -right-2 bottom-24 z-20 flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white/95 p-3.5 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:-right-8 sm:bottom-28 sm:p-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+
+            <div>
+              <p className="text-[10px] font-medium text-gray-500 sm:text-xs">
+                নিরাপদ ও বিশ্বস্ত
+              </p>
+              <p className="mt-0.5 text-xs font-bold text-gray-900 sm:text-sm">
+                যত্নে নিশ্চয়তা
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* RIGHT SIDE - Content */}
+        <div className="relative">
+
+          {/* Section Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-4 py-2 text-sm font-bold text-emerald-700 shadow-sm">
+            <Globe className="h-4 w-4" />
+            প্রবাসীদের জন্য বিশেষ সেবা
+          </div>
