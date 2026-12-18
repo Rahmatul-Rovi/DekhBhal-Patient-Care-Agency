@@ -1,3 +1,4 @@
+
 import {
   Globe,
   HeartHandshake,
@@ -78,7 +79,7 @@ export default function Expat() {
                 <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-lime-300 shadow-[0_0_15px_rgba(190,242,100,0.8)]" />
               </div>
 
-               <div className="absolute h-48 w-48 rounded-full border border-white/10 sm:h-56 sm:w-56" />
+              <div className="absolute h-48 w-48 rounded-full border border-white/10 sm:h-56 sm:w-56" />
 
               {/* Center Icon */}
               <div className="relative flex h-32 w-32 items-center justify-center rounded-[2.2rem] border border-white/25 bg-white/15 shadow-2xl backdrop-blur-xl transition-transform duration-500 hover:scale-105 sm:h-36 sm:w-36">
@@ -137,7 +138,7 @@ export default function Expat() {
 
           </div>
 
-           {/* Floating Video Call Card */}
+          {/* Floating Video Call Card */}
           <div className="absolute -left-2 top-16 z-20 flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white/95 p-3.5 shadow-[0_15px_40px_-15px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:-left-8 sm:top-20 sm:p-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
               <Video className="h-5 w-5" />
@@ -180,7 +181,7 @@ export default function Expat() {
             প্রবাসীদের জন্য বিশেষ সেবা
           </div>
 
-             {/* Heading */}
+          {/* Heading */}
           <h2 className="mt-6 text-3xl font-extrabold leading-[1.3] tracking-tight text-gray-900 sm:text-4xl lg:text-[42px]">
             আপনি বিদেশে,
             <br />
@@ -231,3 +232,29 @@ export default function Expat() {
               প্রবাসী প্যাকেজ জানুন
               <ArrowUpRight className="h-5 w-5" />
             </PremiumButton>
+
+            <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
+              <Stethoscope className="h-4 w-4 text-emerald-600" />
+              <span>প্রিয়জনের যত্নে বিশ্বস্ত সঙ্গী</span>
+            </div>
+          </div>
+
+          {/* Trust Note */}
+          <div className="mt-8 flex items-center gap-3 border-t border-emerald-100 pt-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <CheckCircle2 className="h-5 w-5" />
+            </div>
+
+            <p className="text-sm leading-6 text-gray-600">
+              আপনার পরিবারের যত্নে
+              <span className="font-bold text-emerald-700">
+                {" "}বিশ্বস্ত ও আন্তরিক সেবা।
+              </span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
