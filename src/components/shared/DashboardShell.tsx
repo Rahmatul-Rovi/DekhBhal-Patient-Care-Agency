@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
+  Bell,
   BadgeCheck,
   CheckCircle2,
   ClipboardList,
@@ -33,7 +34,8 @@ export type IconKey =
   | "rejected"
   | "plus"
   | "patients"
-  | "home";
+  | "home"
+   | "bell";
 
 const icons: Record<IconKey, LucideIcon> = {
   list: ClipboardList,
@@ -49,6 +51,7 @@ const icons: Record<IconKey, LucideIcon> = {
   plus: Plus,
   patients: HeartPulse,
   home: Home,
+   bell: Bell,
 };
 
 export type NavItem = {
