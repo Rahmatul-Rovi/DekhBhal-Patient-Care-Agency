@@ -20,35 +20,35 @@ type Member = {
 const members: Member[] = [
   {
     name: "Mostafa Monoar Bijoy",
-    role: "প্রতিষ্ঠাতা",
+    role: "Founder",
     roleShort: "FOUNDER",
     image: "/team/bijoy.jpeg",
     initials: "MB",
   },
   {
     name: "Rahmatul Munim Rovi",
-    role: "চিফ এক্সিকিউটিভ অফিসার",
+    role: "Chief Executive Officer",
     roleShort: "CEO",
     image: "/team/rovi.jpeg",
     initials: "RR",
   },
   {
     name: "Mehedi Hassan Alif",
-    role: "চিফ অপারেটিং অফিসার",
+    role: "Chief Operating Officer",
     roleShort: "COO",
     image: "/team/alif.jpeg",
     initials: "MA",
   },
   {
     name: "MD. Jewel Rana",
-    role: "ম্যানেজিং ডিরেক্টর",
+    role: "Managing Director",
     roleShort: "MD",
     image: "/team/jewel.jpeg",
     initials: "JR",
   },
   {
     name: "Mubashsher Salek",
-    role: "চিফ টেকনোলজি অফিসার",
+    role: "Chief Technology Officer",
     roleShort: "CTO",
     image: "/team/salek.webp",
     initials: "MS",
@@ -57,6 +57,9 @@ const members: Member[] = [
 
 function Avatar({ m }: { m: Member }) {
   const [failed, setFailed] = useState(false);
+
+  // Keep Rovi's image unchanged; fit the other images fully.
+  const isRovi = m.name === "Rahmatul Munim Rovi";
 
   return (
     <div className="relative mx-auto h-40 w-40 md:h-44 md:w-44">
@@ -75,7 +78,11 @@ function Avatar({ m }: { m: Member }) {
               <img
                 src={m.image}
                 alt={m.name}
-                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+                className={`h-full w-full transition-transform duration-700 ${
+                  isRovi
+                    ? "object-cover object-center group-hover:scale-110"
+                    : "object-contain object-center"
+                }`}
                 onError={() => {
                   console.error("Team image not found:", m.image);
                   setFailed(true);
@@ -123,13 +130,15 @@ function MemberCard({
           {member.name}
         </h3>
 
-        <p className="mt-2 text-sm font-semibold text-emerald-700">
+        {/* English Designation */}
+        <p className="mt-2 text-sm font-semibold text-emerald-700 sm:text-base">
           {member.role}
         </p>
 
+        {/* Role Badge */}
         <div className="mt-4 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-[11px] font-extrabold tracking-[0.15em] text-emerald-700 transition-colors duration-300 group-hover:border-emerald-200 group-hover:bg-emerald-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-5 py-2 text-sm font-extrabold tracking-[0.16em] text-emerald-700 shadow-sm transition-all duration-300 group-hover:border-emerald-200 group-hover:bg-emerald-100 group-hover:shadow-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
             {member.roleShort}
           </span>
         </div>
@@ -155,7 +164,6 @@ export default function Team() {
 
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
-
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-700 shadow-sm">
             <Users className="h-4 w-4" />
             আমাদের টিম
@@ -174,7 +182,6 @@ export default function Team() {
             আমাদের কাজের মূল ভিত্তি।
           </p>
 
-          {/* Small Highlight */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-500">
             <span className="flex items-center gap-2">
               <HeartHandshake className="h-4 w-4 text-emerald-600" />
