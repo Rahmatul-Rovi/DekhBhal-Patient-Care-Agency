@@ -49,7 +49,7 @@ export async function GET(
   const ext = contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpg";
 
   // ফাইলের নামে শুধু নিরাপদ অক্ষর, বাংলা নাম থাকলে UTF-8 আকারে
-  const safeName = String(c.name || "caregiver").replace(/[^\p{L}\p{N}]+/g, "-").slice(0, 40);
+   const safeName = String(c.name || "caregiver").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40);
   const filename = `${safeName}_${field.name}.${ext}`;
 
   return new NextResponse(buf, {
