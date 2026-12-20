@@ -19,3 +19,27 @@ export async function GET(
   if (!session || session.user.role !== "admin") {
     return NextResponse.json({ message: "অনুমতি নেই" }, { status: 401 });
   }
+
+    const { id } = await params;
+  if (!mongoose.isValidObjectId(id)) {
+    return NextResponse.json({ message: "আইডি সঠিক নয়" }, { status: 400 });
+  }
+
+  const type = new URL(req.url).searchParams.get("type") || "";
+  const field = FIELDS[type];
+  if (!field) {
+    return NextResponse.json({ message: "ধরন সঠিক নয়" }, { status: 400 });
+  }
+
+  await connectDB();
+  const c: any = await Caregiver.findById(id).lean();
+  const publicId = c?.[field.key];
+  if (!c || !publicId) {
+    return NextResponse.json({ message: "ছবি পাওয়া যায়নি" }, { status: 404 });
+  }
+
+  // মূল সাইজেই (বড় করে) আনা হচ্ছে
+  const upstream = await fetch(signedUrl(publicId, 4000));
+  if (!upstream.ok) {
+    return NextResponse.json({ message: "ছবি আনা যায়নি" }, { status: 502 });
+  }
