@@ -20,7 +20,7 @@ export async function GET(
     return NextResponse.json({ message: "অনুমতি নেই" }, { status: 401 });
   }
 
-    const { id } = await params;
+  const { id } = await params;
   if (!mongoose.isValidObjectId(id)) {
     return NextResponse.json({ message: "আইডি সঠিক নয়" }, { status: 400 });
   }
@@ -43,3 +43,20 @@ export async function GET(
   if (!upstream.ok) {
     return NextResponse.json({ message: "ছবি আনা যায়নি" }, { status: 502 });
   }
+
+  const buf = await upstream.arrayBuffer();
+  const contentType = upstream.headers.get("content-type") || "image/jpeg";
+  const ext = contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpg";
+
+  // ফাইলের নামে শুধু নিরাপদ অক্ষর, বাংলা নাম থাকলে UTF-8 আকারে
+  const safeName = String(c.name || "caregiver").replace(/[^\p{L}\p{N}]+/g, "-").slice(0, 40);
+  const filename = `${safeName}_${field.name}.${ext}`;
+
+  return new NextResponse(buf, {
+    headers: {
+      "Content-Type": contentType,
+      "Content-Disposition": `attachment; filename="${field.name}.${ext}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+      "Cache-Control": "private, no-store",
+    },
+  });
+}
