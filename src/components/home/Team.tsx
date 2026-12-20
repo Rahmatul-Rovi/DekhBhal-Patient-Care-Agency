@@ -43,7 +43,7 @@ const members: Member[] = [
     name: "MD. Jewel Rana",
     role: "Managing Director",
     roleShort: "MD",
-    image: "/team/jewel.jpeg",
+    image: "/team/jewel.jpg",
     initials: "JR",
   },
   {
