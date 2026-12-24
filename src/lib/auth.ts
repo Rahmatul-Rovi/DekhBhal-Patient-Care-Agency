@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
 import { db } from "./mongo-client";
+import { ObjectId } from "mongodb";
 import { sendMail, emailTemplate } from "./mail";
 
 export const auth = betterAuth({
@@ -55,6 +56,27 @@ export const auth = betterAuth({
     additionalFields: {
       // input: false মানে ইউজার নিজে এটা বদলাতে পারবে না, শুধু তুমি ডাটাবেসে বদলাবে
       role: { type: "string", defaultValue: "user", input: false },
+    },
+  },
+
+  // লগইন করলেই সময় সেভ হবে (সর্বশেষ লগইন দেখানোর জন্য)
+  databaseHooks: {
+    session: {
+      create: {
+        after: async (session) => {
+          try {
+            const id = String(session.userId);
+            const filter: any = ObjectId.isValid(id)
+              ? { $or: [{ _id: new ObjectId(id) }, { id }] }
+              : { id };
+            await db
+              .collection("user")
+              .updateOne(filter, { $set: { lastLoginAt: new Date() } });
+          } catch (e) {
+            console.error("lastLoginAt error:", e);
+          }
+        },
+      },
     },
   },
 
