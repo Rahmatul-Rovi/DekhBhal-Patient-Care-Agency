@@ -26,6 +26,7 @@ const kindInfo = {
   user: { label: "সাধারণ ইউজার", cls: "bg-sky-100 text-sky-700" },
 };
 
+// সব সময় বাংলাদেশ সময়ে
 const fmt = (iso: string) =>
   iso
     ? new Date(iso).toLocaleString("bn-BD", {
@@ -77,7 +78,7 @@ export default function UsersTable({ users, title }: { users: UserRow[]; title: 
       <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
       <p className="mt-1 text-gray-600">{users.length} জন · সময় বাংলাদেশ সময়ে</p>
 
-        <div className="relative mt-6">
+      <div className="relative mt-6">
         <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
         <input
           value={q}
@@ -110,8 +111,7 @@ export default function UsersTable({ users, title }: { users: UserRow[]; title: 
                   <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600">
                     <MailWarning className="h-3 w-3" /> ভেরিফাই বাকি
                   </span>
-
-                    )}
+                )}
               </div>
               <p className="truncate text-sm text-gray-600">{u.email}</p>
               <p className="mt-0.5 text-xs text-gray-400">সর্বশেষ লগইন: {fmt(u.lastLoginAt)}</p>
@@ -142,3 +142,31 @@ export default function UsersTable({ users, title }: { users: UserRow[]; title: 
                 {kindInfo[selected.kind].label}
               </span>
             </div>
+
+            <div className="mt-6">
+              <Row label="ইমেইল" value={selected.email} />
+              <Row
+                label="ইমেইল ভেরিফাই"
+                value={selected.emailVerified ? <span className="font-semibold text-emerald-700">হ্যাঁ, যাচাই হয়েছে</span> : <span className="font-semibold text-red-600">না, এখনো হয়নি</span>}
+              />
+              <Row label="লগইনের মাধ্যম" value={selected.methods.length ? selected.methods.join(", ") : "—"} />
+              <Row label="অ্যাকাউন্ট খোলা হয়েছে" value={fmt(selected.createdAt)} />
+              <Row label="সর্বশেষ লগইন" value={fmt(selected.lastLoginAt)} />
+              <Row label="মোট বুকিং" value={`${selected.bookingCount}টি`} />
+              <Row label="সেভ করা রোগী" value={`${selected.patientCount} জন`} />
+            </div>
+
+            {selected.caregiverId && (
+              <Link
+                href={`/admin/caregivers/${selected.caregiverId}`}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-500/30"
+              >
+                সেবাকর্মীর পুরো প্রোফাইল দেখুন
+              </Link>
+            )}
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}
