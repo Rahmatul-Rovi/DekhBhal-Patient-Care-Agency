@@ -55,3 +55,24 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
     </div>
   );
 }
+
+export default function UsersTable({ users, title }: { users: UserRow[]; title: string }) {
+  const [q, setQ] = useState("");
+  const [selected, setSelected] = useState<UserRow | null>(null);
+
+  const list = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    if (!t) return users;
+    return users.filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(t));
+  }, [users, q]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
+      <p className="mt-1 text-gray-600">{users.length} জন · সময় বাংলাদেশ সময়ে</p>
