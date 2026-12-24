@@ -76,3 +76,37 @@ export default function UsersTable({ users, title }: { users: UserRow[]; title: 
     <div>
       <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
       <p className="mt-1 text-gray-600">{users.length} জন · সময় বাংলাদেশ সময়ে</p>
+
+        <div className="relative mt-6">
+        <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="নাম বা ইমেইল দিয়ে খুঁজুন"
+          className="w-full rounded-full border border-emerald-200 bg-white py-3 pl-12 pr-5 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+        />
+      </div>
+
+      <div className="mt-6 space-y-3">
+        {list.length === 0 && (
+          <div className="rounded-3xl border border-dashed border-emerald-200 bg-white p-12 text-center text-gray-500">
+            কোনো ইউজার পাওয়া যায়নি
+          </div>
+        )}
+        {list.map((u) => (
+          <button
+            key={u.id}
+            onClick={() => setSelected(u)}
+            className="group flex w-full items-center gap-4 rounded-2xl border border-emerald-100 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+          >
+            <Avatar u={u} />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="truncate font-bold text-gray-900">{u.name || "নাম নেই"}</p>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${kindInfo[u.kind].cls}`}>
+                  {kindInfo[u.kind].label}
+                </span>
+                {!u.emailVerified && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600">
+                    <MailWarning className="h-3 w-3" /> ভেরিফাই বাকি
+                  </span>
