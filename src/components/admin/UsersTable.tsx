@@ -25,3 +25,33 @@ const kindInfo = {
   caregiver: { label: "সেবাকর্মী", cls: "bg-emerald-100 text-emerald-700" },
   user: { label: "সাধারণ ইউজার", cls: "bg-sky-100 text-sky-700" },
 };
+
+const fmt = (iso: string) =>
+  iso
+    ? new Date(iso).toLocaleString("bn-BD", {
+        timeZone: "Asia/Dhaka",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      })
+    : "—";
+
+function Avatar({ u, size = "h-12 w-12" }: { u: UserRow; size?: string }) {
+  return (
+    <div className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-50 text-emerald-500`}>
+      {u.image ? <img src={u.image} alt={u.name} className="h-full w-full object-cover" referrerPolicy="no-referrer" /> : <UserRound className="h-1/2 w-1/2" />}
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-0.5 border-b border-emerald-50 py-3">
+      <span className="text-xs font-semibold text-gray-500">{label}</span>
+      <span className="break-words text-gray-800">{value}</span>
+    </div>
+  );
+}
