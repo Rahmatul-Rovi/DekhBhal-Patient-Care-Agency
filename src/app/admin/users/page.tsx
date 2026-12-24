@@ -37,7 +37,7 @@ export default async function AdminUsersPage({
     Patient.aggregate([{ $group: { _id: "$user", n: { $sum: 1 } } }]),
   ]);
 
-   const lastSession = new Map<string, string>(
+  const lastSession = new Map<string, string>(
     sessionRows.map((r: any) => [String(r._id), new Date(r.last).toISOString()])
   );
   const providers = new Map<string, string[]>();
@@ -51,3 +51,18 @@ export default async function AdminUsersPage({
   const users = all
     .filter((u) => !role || u.kind === role)
     .map((u) => ({
+      ...u,
+      lastLoginAt: u.lastLoginAt || lastSession.get(u.id) || "",
+      methods: (providers.get(u.id) || []).map((p) => (p === "google" ? "Google" : "ইমেইল ও পাসওয়ার্ড")),
+      bookingCount: bookings.get(u.id) || 0,
+      patientCount: patients.get(u.id) || 0,
+    }));
+
+  return (
+    <main className="min-h-screen py-10">
+      <div className="mx-auto max-w-5xl px-5">
+        <UsersTable users={users} title={role ? titles[role] : "সব ইউজার"} />
+      </div>
+    </main>
+  );
+}
