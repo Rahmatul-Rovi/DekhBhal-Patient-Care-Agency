@@ -110,3 +110,35 @@ export default function UsersTable({ users, title }: { users: UserRow[]; title: 
                   <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600">
                     <MailWarning className="h-3 w-3" /> ভেরিফাই বাকি
                   </span>
+
+                    )}
+              </div>
+              <p className="truncate text-sm text-gray-600">{u.email}</p>
+              <p className="mt-0.5 text-xs text-gray-400">সর্বশেষ লগইন: {fmt(u.lastLoginAt)}</p>
+            </div>
+            <ChevronRight className="h-5 w-5 shrink-0 text-emerald-500 transition group-hover:translate-x-1" />
+          </button>
+        ))}
+      </div>
+
+      {/* ডান পাশের ডিটেইল সাইডবার */}
+      {selected && (
+        <div className="fixed inset-0 z-[60]">
+          <div className="absolute inset-0 bg-black/30" onClick={() => setSelected(null)} />
+          <aside className="absolute right-0 top-0 h-full w-full max-w-md overflow-y-auto bg-white p-6 shadow-2xl">
+            <button
+              onClick={() => setSelected(null)}
+              className="absolute right-4 top-4 rounded-full p-2 text-gray-500 hover:bg-gray-100"
+              aria-label="বন্ধ করুন"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex flex-col items-center pt-4 text-center">
+              <Avatar u={selected} size="h-24 w-24" />
+              <h2 className="mt-4 text-xl font-bold text-gray-900">{selected.name || "নাম নেই"}</h2>
+              <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${kindInfo[selected.kind].cls}`}>
+                {selected.kind === "admin" ? <ShieldCheck className="h-3.5 w-3.5" /> : selected.kind === "caregiver" ? <BadgeCheck className="h-3.5 w-3.5" /> : null}
+                {kindInfo[selected.kind].label}
+              </span>
+            </div>
