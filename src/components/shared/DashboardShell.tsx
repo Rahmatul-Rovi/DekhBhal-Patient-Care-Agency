@@ -116,26 +116,16 @@ export default function DashboardShell({
   }, [open]);
 
   // Active navigation detection
-  const isActive = (item: NavItem) => {
+   const isActive = (item: NavItem) => {
     const [hp, hq] = item.href.split("?");
-
-    const want = new URLSearchParams(hq || "").get("status");
-    const cur = sp.get("status");
-
-    if (want !== cur) return false;
+    const want = new URLSearchParams(hq || "");
+    for (const k of ["status", "role"]) {
+      if (want.get(k) !== sp.get(k)) return false;
+    }
 
     if (pathname === hp) return true;
-
-    if (
-      (item.alsoPaths || []).some((p) => pathname.startsWith(p))
-    ) {
-      return true;
-    }
-
-    if (!item.exact && pathname.startsWith(hp + "/")) {
-      return true;
-    }
-
+    if ((item.alsoPaths || []).some((p) => pathname.startsWith(p))) return true;
+    if (!item.exact && pathname.startsWith(hp + "/")) return true;
     return false;
   };
 
