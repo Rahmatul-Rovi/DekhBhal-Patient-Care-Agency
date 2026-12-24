@@ -36,3 +36,18 @@ export default async function AdminUsersPage({
     Booking.aggregate([{ $group: { _id: "$user", n: { $sum: 1 } } }]),
     Patient.aggregate([{ $group: { _id: "$user", n: { $sum: 1 } } }]),
   ]);
+
+   const lastSession = new Map<string, string>(
+    sessionRows.map((r: any) => [String(r._id), new Date(r.last).toISOString()])
+  );
+  const providers = new Map<string, string[]>();
+  accountRows.forEach((a: any) => {
+    const k = String(a.userId);
+    providers.set(k, [...(providers.get(k) || []), String(a.providerId)]);
+  });
+  const bookings = new Map<string, number>(bookingRows.map((r: any) => [String(r._id), r.n]));
+  const patients = new Map<string, number>(patientRows.map((r: any) => [String(r._id), r.n]));
+
+  const users = all
+    .filter((u) => !role || u.kind === role)
+    .map((u) => ({
