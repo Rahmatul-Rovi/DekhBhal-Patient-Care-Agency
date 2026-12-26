@@ -91,3 +91,60 @@ function Avatar({ m }: { m: Member }) {
     </div>
   );
 }
+
+function MemberCard({ member }: { member: Member }) {
+  return (
+    <div className="group relative h-full overflow-hidden rounded-[2rem] border border-emerald-100/80 bg-white px-5 py-7 text-center shadow-[0_10px_40px_-20px_rgba(5,150,105,0.2)] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_25px_55px_-20px_rgba(5,150,105,0.3)]">
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-emerald-50 transition-transform duration-500 group-hover:scale-150" />
+
+      <div className="relative z-10">
+        <Avatar m={member} />
+
+        <h3 className="mt-5 text-base font-extrabold leading-snug text-gray-900 sm:text-lg">
+          {member.name}
+        </h3>
+
+        <p className="mt-1.5 text-sm font-semibold text-emerald-700">
+          {member.role}
+        </p>
+
+        <div className="mt-4 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-extrabold tracking-[0.16em] text-emerald-700 shadow-sm transition-all duration-300 group-hover:border-emerald-200 group-hover:bg-emerald-100">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {member.roleShort}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Team() {
+  return (
+    <section
+      id="team"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-emerald-50/80 py-20 sm:py-24 lg:py-28"
+    >
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-emerald-200/30 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-teal-200/30 blur-[110px]" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-700 shadow-sm">
+            <Users className="h-4 w-4" />
+            আমাদের টিম
+          </span>
+
+          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+            আমরা{" "}
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+              দেখভালের প্রতিষ্ঠাতা
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-gray-600 sm:text-lg">
+            পাঁচজন প্রতিষ্ঠাতা মিলে একটাই স্বপ্ন নিয়ে পথচলা: আপনার প্রিয়জনের
+            যত্নকে নিজের দায়িত্ব মনে করে পাশে থাকা।
+          </p>
