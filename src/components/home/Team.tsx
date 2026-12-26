@@ -12,13 +12,14 @@ type Member = {
 };
 
 const members: Member[] = [
-  {
-    name: "Mehedi Hassan Alif",
-    role: "Chief Operating Officer",
-    roleShort: "COO",
-    image: "/team/alif.jpeg",
-    initials: "MA",
+   {
+    name: "Mubashsher Salek",
+    role: "Chief Technology Officer",
+    roleShort: "CTO",
+    image: "/team/salek.webp",
+    initials: "MS",
   },
+ 
   {
     name: "Mostafa Monoar Bijoy",
     role: "Founder",
@@ -26,13 +27,15 @@ const members: Member[] = [
     image: "/team/bijoy.jpeg",
     initials: "MB",
   },
-  {
-    name: "Rahmatul Munim Rovi",
-    role: "Chief Executive Officer",
-    roleShort: "CEO",
-    image: "/team/rovi.jpeg",
-    initials: "RR",
+
+   {
+    name: "Mehedi Hassan Alif",
+    role: "Chief Operating Officer",
+    roleShort: "COO",
+    image: "/team/alif.jpeg",
+    initials: "MA",
   },
+
  
   {
     name: "MD. Jewel Rana",
@@ -43,12 +46,12 @@ const members: Member[] = [
   },
 
   
-   {
-    name: "Mubashsher Salek",
-    role: "Chief Technology Officer",
-    roleShort: "CTO",
-    image: "/team/salek.webp",
-    initials: "MS",
+    {
+    name: "Rahmatul Munim Rovi",
+    role: "Chief Executive Officer",
+    roleShort: "CEO",
+    image: "/team/rovi.jpeg",
+    initials: "RR",
   },
   
 ];
