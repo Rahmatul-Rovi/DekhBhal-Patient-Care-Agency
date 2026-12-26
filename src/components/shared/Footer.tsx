@@ -129,7 +129,7 @@ export default function Footer() {
                     ফোন করুন
                   </span>
                   <span className="mt-1 block text-sm font-bold text-gray-800">
-                    01897601257
+                    +880 1897601257
                   </span>
                 </span>
               </a>
