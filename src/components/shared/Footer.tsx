@@ -148,7 +148,7 @@ export default function Footer() {
                     ইমেইল করুন
                   </span>
                   <span className="mt-1 block break-all text-sm font-bold text-gray-800">
-                    info@dekhbhal.com
+                    dekhbhal071@gmail.com
                   </span>
                 </span>
               </a>
