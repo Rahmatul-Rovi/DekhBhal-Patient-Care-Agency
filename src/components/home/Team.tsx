@@ -148,3 +148,27 @@ export default function Team() {
             পাঁচজন প্রতিষ্ঠাতা মিলে একটাই স্বপ্ন নিয়ে পথচলা: আপনার প্রিয়জনের
             যত্নকে নিজের দায়িত্ব মনে করে পাশে থাকা।
           </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-500">
+            <span className="flex items-center gap-2">
+              <HeartHandshake className="h-4 w-4 text-emerald-600" />
+              আন্তরিকতা
+            </span>
+            <span className="h-1 w-1 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              দায়িত্বশীলতা
+            </span>
+          </div>
+        </div>
+
+        {/* ৫ জন এক লাইনে */}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {members.map((m) => (
+            <MemberCard key={m.name} member={m} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
