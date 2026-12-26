@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import PremiumButton from "@/components/shared/PremiumButton";
 
-const images = [ "/hero/2.jpg", "/hero/1.jpg",  "/hero/5.jpg", "/hero/3.jpg", "/hero/4.jpg", ];
+const images = [ "/hero/6.jpg", "/hero/2.jpg", "/hero/1.jpg",  "/hero/5.jpg", "/hero/3.jpg", "/hero/4.jpg",  ];
 const INTERVAL = 3000;
 
 export default function Hero() {
