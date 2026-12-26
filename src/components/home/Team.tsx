@@ -13,11 +13,11 @@ type Member = {
 
 const members: Member[] = [
   {
-    name: "Mubashsher Salek",
-    role: "Chief Technology Officer",
-    roleShort: "CTO",
-    image: "/team/salek.webp",
-    initials: "MS",
+    name: "Mehedi Hassan Alif",
+    role: "Chief Operating Officer",
+    roleShort: "COO",
+    image: "/team/alif.jpeg",
+    initials: "MA",
   },
   {
     name: "Mostafa Monoar Bijoy",
@@ -42,12 +42,13 @@ const members: Member[] = [
     initials: "JR",
   },
 
+  
    {
-    name: "Mehedi Hassan Alif",
-    role: "Chief Operating Officer",
-    roleShort: "COO",
-    image: "/team/alif.jpeg",
-    initials: "MA",
+    name: "Mubashsher Salek",
+    role: "Chief Technology Officer",
+    roleShort: "CTO",
+    image: "/team/salek.webp",
+    initials: "MS",
   },
   
 ];
