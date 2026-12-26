@@ -13,6 +13,13 @@ type Member = {
 
 const members: Member[] = [
   {
+    name: "Mubashsher Salek",
+    role: "Chief Technology Officer",
+    roleShort: "CTO",
+    image: "/team/salek.webp",
+    initials: "MS",
+  },
+  {
     name: "Mostafa Monoar Bijoy",
     role: "Founder",
     roleShort: "FOUNDER",
@@ -26,13 +33,7 @@ const members: Member[] = [
     image: "/team/rovi.jpeg",
     initials: "RR",
   },
-  {
-    name: "Mehedi Hassan Alif",
-    role: "Chief Operating Officer",
-    roleShort: "COO",
-    image: "/team/alif.jpeg",
-    initials: "MA",
-  },
+ 
   {
     name: "MD. Jewel Rana",
     role: "Managing Director",
@@ -40,13 +41,15 @@ const members: Member[] = [
     image: "/team/jewel.jpg",
     initials: "JR",
   },
-  {
-    name: "Mubashsher Salek",
-    role: "Chief Technology Officer",
-    roleShort: "CTO",
-    image: "/team/salek.webp",
-    initials: "MS",
+
+   {
+    name: "Mehedi Hassan Alif",
+    role: "Chief Operating Officer",
+    roleShort: "COO",
+    image: "/team/alif.jpeg",
+    initials: "MA",
   },
+  
 ];
 
 function Avatar({ m }: { m: Member }) {
@@ -92,33 +95,33 @@ function Avatar({ m }: { m: Member }) {
   );
 }
 
+
 function MemberCard({ member }: { member: Member }) {
   return (
-    <div className="group relative h-full overflow-hidden rounded-[2rem] border border-emerald-100/80 bg-white px-5 py-7 text-center shadow-[0_10px_40px_-20px_rgba(5,150,105,0.2)] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_25px_55px_-20px_rgba(5,150,105,0.3)]">
+    <div className="group relative h-full overflow-hidden rounded-[2rem] border border-emerald-100/80 bg-white px-5 py-8 text-center shadow-[0_10px_40px_-20px_rgba(5,150,105,0.2)] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-[0_25px_55px_-20px_rgba(5,150,105,0.3)]">
+
       <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-green-500 to-teal-500 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+
       <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-emerald-50 transition-transform duration-500 group-hover:scale-150" />
 
       <div className="relative z-10">
         <Avatar m={member} />
 
-        <h3 className="mt-5 text-base font-extrabold leading-snug text-gray-900 sm:text-lg">
-          {member.name}
-        </h3>
-
-        <p className="mt-1.5 text-sm font-semibold text-emerald-700">
-          {member.role}
-        </p>
-
-        <div className="mt-4 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-extrabold tracking-[0.16em] text-emerald-700 shadow-sm transition-all duration-300 group-hover:border-emerald-200 group-hover:bg-emerald-100">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            {member.roleShort}
-          </span>
+        {/* Member Name */}
+        <div className="mt-6 flex min-h-[52px] items-center justify-center">
+          <h3 className="text-base font-extrabold leading-snug tracking-tight text-gray-900 transition-colors duration-300 group-hover:text-emerald-700 sm:text-lg">
+            {member.name}
+          </h3>
         </div>
+
+        {/* Decorative Line */}
+        <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-300 group-hover:w-16" />
+
       </div>
     </div>
   );
 }
+
 
 export default function Team() {
   return (
